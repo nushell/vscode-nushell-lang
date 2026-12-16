@@ -3,7 +3,7 @@
 #    ^ source.nushell
 #     ^^^^^ source.nushell entity.name.type.nushell
 #          ^ source.nushell
-#           ^ source.nushell keyword.control.nushell
+#           ^ source.nushell keyword.operator.expression.assignment.nushell
 #            ^ source.nushell
 #             ^^^^^^ source.nushell meta.record.nushell entity.name.type.nushell
 #                   ^ source.nushell meta.record.nushell
@@ -20,7 +20,7 @@
 #    ^ source.nushell
 #     ^^^^^^^ source.nushell entity.name.type.nushell
 #            ^ source.nushell
-#             ^ source.nushell keyword.control.nushell
+#             ^ source.nushell keyword.operator.expression.assignment.nushell
 #              ^ source.nushell
 #               ^^^^ source.nushell meta.list.nushell entity.name.type.nushell
 #                   ^ source.nushell meta.list.nushell
@@ -33,7 +33,7 @@
 #    ^ source.nushell
 #     ^^^^^ source.nushell entity.name.type.nushell
 #          ^ source.nushell
-#           ^ source.nushell keyword.control.nushell
+#           ^ source.nushell keyword.operator.expression.assignment.nushell
 #            ^ source.nushell
 #             ^^^^^ source.nushell meta.list.nushell entity.name.type.nushell
 #                  ^ source.nushell meta.list.nushell
@@ -46,7 +46,7 @@
 #    ^ source.nushell
 #     ^^^^^ source.nushell entity.name.type.nushell
 #          ^ source.nushell
-#           ^ source.nushell keyword.control.nushell
+#           ^ source.nushell keyword.operator.expression.assignment.nushell
 #            ^ source.nushell
 #             ^^^ source.nushell entity.name.type.nushell
 >type A = int; type B = list<A>
@@ -54,7 +54,7 @@
 #    ^ source.nushell
 #     ^ source.nushell entity.name.type.nushell
 #      ^ source.nushell
-#       ^ source.nushell keyword.control.nushell
+#       ^ source.nushell keyword.operator.expression.assignment.nushell
 #        ^ source.nushell
 #         ^^^ source.nushell entity.name.type.nushell
 #            ^^ source.nushell
@@ -62,7 +62,7 @@
 #                  ^ source.nushell
 #                   ^ source.nushell entity.name.type.nushell
 #                    ^ source.nushell
-#                     ^ source.nushell keyword.control.nushell
+#                     ^ source.nushell keyword.operator.expression.assignment.nushell
 #                      ^ source.nushell
 #                       ^^^^ source.nushell meta.list.nushell entity.name.type.nushell
 #                           ^ source.nushell meta.list.nushell
@@ -73,7 +73,7 @@
 #    ^ source.nushell
 #     ^^^ source.nushell entity.name.type.nushell
 #        ^ source.nushell
-#         ^ source.nushell keyword.control.nushell
+#         ^ source.nushell keyword.operator.expression.assignment.nushell
 #          ^ source.nushell
 #           ^^^^^^ source.nushell meta.record.nushell entity.name.type.nushell
 #                 ^ source.nushell meta.record.nushell
@@ -94,7 +94,7 @@
 #    ^ source.nushell
 #     ^^^ source.nushell entity.name.type.nushell
 #        ^ source.nushell
-#         ^ source.nushell keyword.control.nushell
+#         ^ source.nushell keyword.operator.expression.assignment.nushell
 #          ^ source.nushell
 #           ^^^^^^ source.nushell meta.record.nushell entity.name.type.nushell
 #                 ^ source.nushell meta.record.nushell
@@ -107,7 +107,7 @@
 #   ^ source.nushell
 #    ^^^^^ source.nushell variable.other.nushell
 #         ^ source.nushell
-#          ^ source.nushell keyword.control.nushell
+#          ^ source.nushell keyword.operator.expression.assignment.nushell
 #           ^ source.nushell
 #            ^ source.nushell string.quoted.double.nushell punctuation.definition.string.begin.nushell
 #             ^^^^^ source.nushell string.quoted.double.nushell
@@ -121,7 +121,7 @@
 #    ^ source.nushell
 #     ^^ source.nushell entity.name.type.nushell
 #       ^ source.nushell
-#        ^ source.nushell keyword.control.nushell
+#        ^ source.nushell keyword.operator.expression.assignment.nushell
 #         ^ source.nushell
 #          ^^^^^^ source.nushell meta.record.nushell entity.name.type.nushell
 #                ^ source.nushell meta.record.nushell
@@ -138,7 +138,7 @@
 #    ^ source.nushell
 #     ^^^^ source.nushell entity.name.type.nushell
 #         ^ source.nushell
-#          ^ source.nushell keyword.control.nushell
+#          ^ source.nushell keyword.operator.expression.assignment.nushell
 #           ^ source.nushell
 #            ^^^^^^ source.nushell meta.record.nushell entity.name.type.nushell
 #                  ^ source.nushell meta.record.nushell
@@ -151,7 +151,7 @@
 #                                 ^ source.nushell
 #                                  ^^^^^^ source.nushell variable.other.nushell
 #                                        ^ source.nushell
-#                                         ^ source.nushell keyword.control.nushell
+#                                         ^ source.nushell keyword.operator.expression.assignment.nushell
 #                                          ^ source.nushell
 #                                           ^ source.nushell constant.numeric.nushell
 >type Ids = list<my-id>
@@ -159,7 +159,7 @@
 #    ^ source.nushell
 #     ^^^ source.nushell entity.name.type.nushell
 #        ^ source.nushell
-#         ^ source.nushell keyword.control.nushell
+#         ^ source.nushell keyword.operator.expression.assignment.nushell
 #          ^ source.nushell
 #           ^^^^ source.nushell meta.list.nushell entity.name.type.nushell
 #               ^ source.nushell meta.list.nushell
@@ -170,7 +170,7 @@
 #    ^ source.nushell
 #     ^^^^ source.nushell entity.name.type.nushell
 #         ^ source.nushell
-#          ^ source.nushell keyword.control.nushell
+#          ^ source.nushell keyword.operator.expression.assignment.nushell
 #           ^ source.nushell
 #            ^^^^^^ source.nushell meta.record.nushell entity.name.type.nushell
 #                  ^ source.nushell meta.record.nushell
@@ -206,7 +206,7 @@
 #             ^ source.nushell meta.module.nushell
 #              ^^^^^^ source.nushell meta.module.nushell entity.name.type.nushell
 #                    ^ source.nushell meta.module.nushell
-#                     ^ source.nushell meta.module.nushell keyword.control.nushell
+#                     ^ source.nushell meta.module.nushell keyword.operator.expression.assignment.nushell
 #                      ^ source.nushell meta.module.nushell
 #                       ^^^^ source.nushell meta.module.nushell meta.list.nushell entity.name.type.nushell
 #                           ^ source.nushell meta.module.nushell meta.list.nushell
@@ -228,21 +228,21 @@
 #                  ^ source.nushell meta.function.body.nushell
 #                   ^^^^ source.nushell meta.function.body.nushell entity.name.type.nushell
 #                       ^ source.nushell meta.function.body.nushell
-#                        ^ source.nushell meta.function.body.nushell keyword.control.nushell
+#                        ^ source.nushell meta.function.body.nushell keyword.operator.expression.assignment.nushell
 #                         ^ source.nushell meta.function.body.nushell
 #                          ^^^^^ source.nushell meta.function.body.nushell entity.name.type.nushell
 #                               ^ source.nushell meta.function.body.nushell
 #                                ^ source.nushell meta.function.body.nushell punctuation.definition.function.end.nushell
 >ls | where type == file
-#^^ source.nushell meta.command.nushell keyword.other.builtin.nushell
+#^^ source.nushell meta.command.nushell support.function.builtin.nushell
 #  ^ source.nushell meta.command.nushell
-#   ^ source.nushell keyword.control.nushell
+#   ^ source.nushell keyword.control.pipe.nushell
 #    ^ source.nushell
-#     ^^^^^ source.nushell meta.command.nushell keyword.other.builtin.nushell
+#     ^^^^^ source.nushell meta.command.nushell support.function.builtin.nushell
 #          ^ source.nushell meta.command.nushell
 #           ^^^^ source.nushell meta.command.nushell string.bare.nushell
 #               ^ source.nushell meta.command.nushell
-#                ^^ source.nushell meta.command.nushell keyword.control.nushell
+#                ^^ source.nushell meta.command.nushell keyword.operator.expression.comparison.nushell
 #                  ^ source.nushell meta.command.nushell
 #                   ^^^^ source.nushell meta.command.nushell string.bare.nushell
 >def kind [type: string] { $type }
@@ -266,31 +266,31 @@
 #   ^ source.nushell
 #    ^ source.nushell variable.other.nushell
 #     ^ source.nushell
-#      ^ source.nushell keyword.control.nushell
+#      ^ source.nushell keyword.operator.expression.assignment.nushell
 #       ^ source.nushell
 #        ^ source.nushell meta.expression.braced.nushell punctuation.section.block.begin.bracket.curly.nushell
 #         ^ source.nushell meta.expression.braced.nushell
-#          ^^^^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell string.bare.nushell variable.other.nushell
-#              ^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell keyword.control.nushell
+#          ^^^^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell meta.object-literal.key.nushell
+#              ^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell punctuation.separator.key-value.nushell
 #               ^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell
 #                ^^^^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell string.bare.nushell
 #                    ^^ source.nushell meta.expression.braced.nushell
-#                      ^^^^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell string.bare.nushell variable.other.nushell
-#                          ^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell keyword.control.nushell
+#                      ^^^^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell meta.object-literal.key.nushell
+#                          ^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell punctuation.separator.key-value.nushell
 #                           ^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell
 #                            ^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell string.bare.nushell
 #                             ^ source.nushell meta.expression.braced.nushell
 #                              ^ source.nushell meta.expression.braced.nushell punctuation.section.block.end.bracket.curly.nushell
 >$env.type = 5
 #^^^^ source.nushell variable.language.nushell
-#    ^^^^^ source.nushell variable.other.nushell
+#    ^^^^^ source.nushell variable.other.member.nushell
 #         ^ source.nushell
-#          ^ source.nushell keyword.control.nushell
+#          ^ source.nushell keyword.operator.expression.assignment.nushell
 #           ^ source.nushell
 #            ^ source.nushell constant.numeric.nushell
 >^type ls
 #^ source.nushell meta.command.nushell keyword.operator.nushell
-# ^^^^ source.nushell meta.command.nushell entity.name.type.external.nushell
+# ^^^^ source.nushell meta.command.nushell entity.name.function.external.nushell
 #     ^ source.nushell meta.command.nushell
 #      ^^ source.nushell meta.command.nushell string.bare.nushell
 >

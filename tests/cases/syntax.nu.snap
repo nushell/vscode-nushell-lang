@@ -1,0 +1,516 @@
+>try { error make {msg: "boom"} } catch {|err| print $err.msg } finally { print done }
+#^^^ source.nushell keyword.control.nushell
+#   ^ source.nushell
+#    ^ source.nushell meta.expression.braced.nushell punctuation.section.block.begin.bracket.curly.nushell
+#     ^ source.nushell meta.expression.braced.nushell
+#      ^^^^^^^^^^ source.nushell meta.expression.braced.nushell meta.command.nushell support.function.builtin.nushell
+#                ^ source.nushell meta.expression.braced.nushell meta.command.nushell
+#                 ^ source.nushell meta.expression.braced.nushell meta.command.nushell meta.expression.braced.nushell punctuation.section.block.begin.bracket.curly.nushell
+#                  ^^^ source.nushell meta.expression.braced.nushell meta.command.nushell meta.expression.braced.nushell meta.record-entry.nushell meta.object-literal.key.nushell
+#                     ^ source.nushell meta.expression.braced.nushell meta.command.nushell meta.expression.braced.nushell meta.record-entry.nushell punctuation.separator.key-value.nushell
+#                      ^ source.nushell meta.expression.braced.nushell meta.command.nushell meta.expression.braced.nushell meta.record-entry.nushell
+#                       ^ source.nushell meta.expression.braced.nushell meta.command.nushell meta.expression.braced.nushell meta.record-entry.nushell string.quoted.double.nushell punctuation.definition.string.begin.nushell
+#                        ^^^^ source.nushell meta.expression.braced.nushell meta.command.nushell meta.expression.braced.nushell meta.record-entry.nushell string.quoted.double.nushell
+#                            ^ source.nushell meta.expression.braced.nushell meta.command.nushell meta.expression.braced.nushell meta.record-entry.nushell string.quoted.double.nushell punctuation.definition.string.end.nushell
+#                             ^ source.nushell meta.expression.braced.nushell meta.command.nushell meta.expression.braced.nushell punctuation.section.block.end.bracket.curly.nushell
+#                              ^ source.nushell meta.expression.braced.nushell meta.command.nushell
+#                               ^ source.nushell meta.expression.braced.nushell punctuation.section.block.end.bracket.curly.nushell
+#                                ^ source.nushell
+#                                 ^^^^^ source.nushell keyword.control.nushell
+#                                      ^ source.nushell
+#                                       ^ source.nushell meta.expression.braced.nushell punctuation.section.block.begin.bracket.curly.nushell
+#                                        ^ source.nushell meta.expression.braced.nushell meta.closure.parameters.nushell punctuation.definition.parameters.begin.nushell
+#                                         ^^^ source.nushell meta.expression.braced.nushell meta.closure.parameters.nushell variable.parameter.nushell
+#                                            ^ source.nushell meta.expression.braced.nushell meta.closure.parameters.nushell punctuation.definition.parameters.end.nushell
+#                                             ^ source.nushell meta.expression.braced.nushell
+#                                              ^^^^^ source.nushell meta.expression.braced.nushell meta.command.nushell support.function.builtin.nushell
+#                                                   ^ source.nushell meta.expression.braced.nushell meta.command.nushell
+#                                                    ^^^^ source.nushell meta.expression.braced.nushell meta.command.nushell variable.other.nushell
+#                                                        ^^^^ source.nushell meta.expression.braced.nushell meta.command.nushell variable.other.member.nushell
+#                                                            ^ source.nushell meta.expression.braced.nushell meta.command.nushell
+#                                                             ^ source.nushell meta.expression.braced.nushell punctuation.section.block.end.bracket.curly.nushell
+#                                                              ^ source.nushell
+#                                                               ^^^^^^^ source.nushell keyword.control.nushell
+#                                                                      ^ source.nushell
+#                                                                       ^ source.nushell meta.expression.braced.nushell punctuation.section.block.begin.bracket.curly.nushell
+#                                                                        ^ source.nushell meta.expression.braced.nushell
+#                                                                         ^^^^^ source.nushell meta.expression.braced.nushell meta.command.nushell support.function.builtin.nushell
+#                                                                              ^ source.nushell meta.expression.braced.nushell meta.command.nushell
+#                                                                               ^^^^ source.nushell meta.expression.braced.nushell meta.command.nushell string.bare.nushell
+#                                                                                   ^ source.nushell meta.expression.braced.nushell meta.command.nushell
+#                                                                                    ^ source.nushell meta.expression.braced.nushell punctuation.section.block.end.bracket.curly.nushell
+>match $x { 1 | 2 => "small", $n if $n > 9 => "big", _ => "other" }
+#^^^^^ source.nushell keyword.control.nushell
+#     ^ source.nushell
+#      ^^ source.nushell variable.other.nushell
+#        ^ source.nushell
+#         ^ source.nushell meta.expression.braced.nushell punctuation.section.block.begin.bracket.curly.nushell
+#          ^ source.nushell meta.expression.braced.nushell
+#           ^ source.nushell meta.expression.braced.nushell constant.numeric.nushell
+#            ^ source.nushell meta.expression.braced.nushell
+#             ^ source.nushell meta.expression.braced.nushell keyword.control.pipe.nushell
+#              ^ source.nushell meta.expression.braced.nushell
+#               ^ source.nushell meta.expression.braced.nushell constant.numeric.nushell
+#                ^ source.nushell meta.expression.braced.nushell
+#                 ^^ source.nushell meta.expression.braced.nushell keyword.operator.arrow.nushell
+#                   ^ source.nushell meta.expression.braced.nushell
+#                    ^ source.nushell meta.expression.braced.nushell string.quoted.double.nushell punctuation.definition.string.begin.nushell
+#                     ^^^^^ source.nushell meta.expression.braced.nushell string.quoted.double.nushell
+#                          ^ source.nushell meta.expression.braced.nushell string.quoted.double.nushell punctuation.definition.string.end.nushell
+#                           ^^ source.nushell meta.expression.braced.nushell
+#                             ^^ source.nushell meta.expression.braced.nushell variable.other.nushell
+#                               ^ source.nushell meta.expression.braced.nushell
+#                                ^^ source.nushell meta.expression.braced.nushell keyword.control.nushell
+#                                  ^ source.nushell meta.expression.braced.nushell
+#                                   ^^ source.nushell meta.expression.braced.nushell variable.other.nushell
+#                                     ^ source.nushell meta.expression.braced.nushell
+#                                      ^ source.nushell meta.expression.braced.nushell keyword.operator.expression.comparison.nushell
+#                                       ^ source.nushell meta.expression.braced.nushell
+#                                        ^ source.nushell meta.expression.braced.nushell constant.numeric.nushell
+#                                         ^ source.nushell meta.expression.braced.nushell
+#                                          ^^ source.nushell meta.expression.braced.nushell keyword.operator.arrow.nushell
+#                                            ^ source.nushell meta.expression.braced.nushell
+#                                             ^ source.nushell meta.expression.braced.nushell string.quoted.double.nushell punctuation.definition.string.begin.nushell
+#                                              ^^^ source.nushell meta.expression.braced.nushell string.quoted.double.nushell
+#                                                 ^ source.nushell meta.expression.braced.nushell string.quoted.double.nushell punctuation.definition.string.end.nushell
+#                                                  ^^ source.nushell meta.expression.braced.nushell
+#                                                    ^ source.nushell meta.expression.braced.nushell variable.language.wildcard.nushell
+#                                                     ^ source.nushell meta.expression.braced.nushell
+#                                                      ^^ source.nushell meta.expression.braced.nushell keyword.operator.arrow.nushell
+#                                                        ^ source.nushell meta.expression.braced.nushell
+#                                                         ^ source.nushell meta.expression.braced.nushell string.quoted.double.nushell punctuation.definition.string.begin.nushell
+#                                                          ^^^^^ source.nushell meta.expression.braced.nushell string.quoted.double.nushell
+#                                                               ^ source.nushell meta.expression.braced.nushell string.quoted.double.nushell punctuation.definition.string.end.nushell
+#                                                                ^ source.nushell meta.expression.braced.nushell
+#                                                                 ^ source.nushell meta.expression.braced.nushell punctuation.section.block.end.bracket.curly.nushell
+>for i in [{a: 1}] { if $i.a == 1 { continue } }
+#^^^ source.nushell meta.for-loop.nushell keyword.control.nushell
+#   ^ source.nushell meta.for-loop.nushell
+#    ^ source.nushell meta.for-loop.nushell variable.other.nushell
+#     ^ source.nushell meta.for-loop.nushell
+#      ^^ source.nushell meta.for-loop.nushell keyword.control.nushell
+#        ^ source.nushell meta.for-loop.nushell
+#         ^ source.nushell meta.for-loop.nushell meta.table.nushell meta.brace.square.begin.nushell
+#          ^ source.nushell meta.for-loop.nushell meta.table.nushell meta.expression.braced.nushell punctuation.section.block.begin.bracket.curly.nushell
+#           ^ source.nushell meta.for-loop.nushell meta.table.nushell meta.expression.braced.nushell meta.record-entry.nushell meta.object-literal.key.nushell
+#            ^ source.nushell meta.for-loop.nushell meta.table.nushell meta.expression.braced.nushell meta.record-entry.nushell punctuation.separator.key-value.nushell
+#             ^ source.nushell meta.for-loop.nushell meta.table.nushell meta.expression.braced.nushell meta.record-entry.nushell
+#              ^ source.nushell meta.for-loop.nushell meta.table.nushell meta.expression.braced.nushell meta.record-entry.nushell constant.numeric.nushell
+#               ^ source.nushell meta.for-loop.nushell meta.table.nushell meta.expression.braced.nushell punctuation.section.block.end.bracket.curly.nushell
+#                ^ source.nushell meta.for-loop.nushell meta.table.nushell meta.brace.square.end.nushell
+#                 ^ source.nushell meta.for-loop.nushell
+#                  ^ source.nushell meta.for-loop.nushell meta.expression.braced.nushell punctuation.section.block.begin.bracket.curly.nushell
+#                   ^ source.nushell meta.for-loop.nushell meta.expression.braced.nushell
+#                    ^^ source.nushell meta.for-loop.nushell meta.expression.braced.nushell keyword.control.nushell
+#                      ^ source.nushell meta.for-loop.nushell meta.expression.braced.nushell
+#                       ^^ source.nushell meta.for-loop.nushell meta.expression.braced.nushell variable.other.nushell
+#                         ^^ source.nushell meta.for-loop.nushell meta.expression.braced.nushell variable.other.member.nushell
+#                           ^ source.nushell meta.for-loop.nushell meta.expression.braced.nushell
+#                            ^^ source.nushell meta.for-loop.nushell meta.expression.braced.nushell keyword.operator.expression.comparison.nushell
+#                              ^ source.nushell meta.for-loop.nushell meta.expression.braced.nushell
+#                               ^ source.nushell meta.for-loop.nushell meta.expression.braced.nushell constant.numeric.nushell
+#                                ^ source.nushell meta.for-loop.nushell meta.expression.braced.nushell
+#                                 ^ source.nushell meta.for-loop.nushell meta.expression.braced.nushell meta.expression.braced.nushell punctuation.section.block.begin.bracket.curly.nushell
+#                                  ^ source.nushell meta.for-loop.nushell meta.expression.braced.nushell meta.expression.braced.nushell
+#                                   ^^^^^^^^ source.nushell meta.for-loop.nushell meta.expression.braced.nushell meta.expression.braced.nushell keyword.control.nushell
+#                                           ^ source.nushell meta.for-loop.nushell meta.expression.braced.nushell meta.expression.braced.nushell
+#                                            ^ source.nushell meta.for-loop.nushell meta.expression.braced.nushell meta.expression.braced.nushell punctuation.section.block.end.bracket.curly.nushell
+#                                             ^ source.nushell meta.for-loop.nushell meta.expression.braced.nushell
+#                                              ^ source.nushell meta.for-loop.nushell meta.expression.braced.nushell punctuation.section.block.end.bracket.curly.nushell
+>"abc" not-starts-with "z" and 2024-01-01 older-than 2025-01-01T12:33
+#^ source.nushell string.quoted.double.nushell punctuation.definition.string.begin.nushell
+# ^^^ source.nushell string.quoted.double.nushell
+#    ^ source.nushell string.quoted.double.nushell punctuation.definition.string.end.nushell
+#     ^ source.nushell
+#      ^^^^^^^^^^^^^^^ source.nushell keyword.operator.expression.comparison.nushell
+#                     ^ source.nushell
+#                      ^ source.nushell string.quoted.double.nushell punctuation.definition.string.begin.nushell
+#                       ^ source.nushell string.quoted.double.nushell
+#                        ^ source.nushell string.quoted.double.nushell punctuation.definition.string.end.nushell
+#                         ^ source.nushell
+#                          ^^^ source.nushell keyword.operator.expression.logical.nushell
+#                             ^ source.nushell
+#                              ^^^^^^^^^^ source.nushell constant.numeric.nushell
+#                                        ^ source.nushell
+#                                         ^^^^^^^^^^ source.nushell keyword.operator.expression.comparison.nushell
+#                                                   ^ source.nushell
+#                                                    ^^^^^^^^^^^^^^^^ source.nushell constant.numeric.nushell
+>1 + 2 * 3 // 4 ** 5 mod 6 bit-shl 1
+#^ source.nushell constant.numeric.nushell
+# ^ source.nushell
+#  ^ source.nushell keyword.operator.expression.arithmetic.nushell
+#   ^ source.nushell
+#    ^ source.nushell constant.numeric.nushell
+#     ^ source.nushell
+#      ^ source.nushell keyword.operator.expression.arithmetic.nushell
+#       ^ source.nushell
+#        ^ source.nushell constant.numeric.nushell
+#         ^ source.nushell
+#          ^^ source.nushell keyword.operator.expression.arithmetic.nushell
+#            ^ source.nushell
+#             ^ source.nushell constant.numeric.nushell
+#              ^ source.nushell
+#               ^^ source.nushell keyword.operator.expression.arithmetic.nushell
+#                 ^ source.nushell
+#                  ^ source.nushell constant.numeric.nushell
+#                   ^ source.nushell
+#                    ^^^ source.nushell keyword.operator.expression.arithmetic.nushell
+#                       ^ source.nushell
+#                        ^ source.nushell constant.numeric.nushell
+#                         ^ source.nushell
+#                          ^^^^^^^ source.nushell keyword.operator.expression.bitwise.nushell
+#                                 ^ source.nushell
+#                                  ^ source.nushell constant.numeric.nushell
+>mut y = 0; $y += 1; mut $z = 2
+#^^^ source.nushell keyword.other.nushell
+#   ^ source.nushell
+#    ^ source.nushell variable.other.nushell
+#     ^ source.nushell
+#      ^ source.nushell keyword.operator.expression.assignment.nushell
+#       ^ source.nushell
+#        ^ source.nushell constant.numeric.nushell
+#         ^^ source.nushell
+#           ^^ source.nushell variable.other.nushell
+#             ^ source.nushell
+#              ^^ source.nushell keyword.operator.expression.assignment.nushell
+#                ^ source.nushell
+#                 ^ source.nushell constant.numeric.nushell
+#                  ^^ source.nushell
+#                    ^^^ source.nushell keyword.other.nushell
+#                       ^ source.nushell
+#                        ^^ source.nushell variable.other.nushell
+#                          ^ source.nushell
+#                           ^ source.nushell keyword.operator.expression.assignment.nushell
+#                            ^ source.nushell
+#                             ^ source.nushell constant.numeric.nushell
+>let floats = [inf -inf nan NaN Infinity]
+#^^^ source.nushell keyword.other.nushell
+#   ^ source.nushell
+#    ^^^^^^ source.nushell variable.other.nushell
+#          ^ source.nushell
+#           ^ source.nushell keyword.operator.expression.assignment.nushell
+#            ^ source.nushell
+#             ^ source.nushell meta.table.nushell meta.brace.square.begin.nushell
+#              ^^^ source.nushell meta.table.nushell constant.numeric.nushell
+#                 ^ source.nushell meta.table.nushell
+#                  ^^^^ source.nushell meta.table.nushell constant.numeric.nushell
+#                      ^ source.nushell meta.table.nushell
+#                       ^^^ source.nushell meta.table.nushell constant.numeric.nushell
+#                          ^ source.nushell meta.table.nushell
+#                           ^^^ source.nushell meta.table.nushell constant.numeric.nushell
+#                              ^ source.nushell meta.table.nushell
+#                               ^^^^^^^^ source.nushell meta.table.nushell string.bare.nushell
+#                                       ^ source.nushell meta.table.nushell meta.brace.square.end.nushell
+>let units = [1µs 1μs 1sec 1SEC 1KB 1kib 1Mb]
+#^^^ source.nushell keyword.other.nushell
+#   ^ source.nushell
+#    ^^^^^ source.nushell variable.other.nushell
+#         ^ source.nushell
+#          ^ source.nushell keyword.operator.expression.assignment.nushell
+#           ^ source.nushell
+#            ^ source.nushell meta.table.nushell meta.brace.square.begin.nushell
+#             ^^^ source.nushell meta.table.nushell constant.numeric.nushell
+#                ^ source.nushell meta.table.nushell
+#                 ^^^ source.nushell meta.table.nushell constant.numeric.nushell
+#                    ^ source.nushell meta.table.nushell
+#                     ^^^^ source.nushell meta.table.nushell constant.numeric.nushell
+#                         ^ source.nushell meta.table.nushell
+#                          ^^^^ source.nushell meta.table.nushell string.bare.nushell
+#                              ^ source.nushell meta.table.nushell
+#                               ^^^ source.nushell meta.table.nushell constant.numeric.nushell
+#                                  ^ source.nushell meta.table.nushell
+#                                   ^^^^ source.nushell meta.table.nushell constant.numeric.nushell
+#                                       ^ source.nushell meta.table.nushell
+#                                        ^^^ source.nushell meta.table.nushell constant.numeric.nushell
+#                                           ^ source.nushell meta.table.nushell meta.brace.square.end.nushell
+>let dates = [2025-03-29[America/New_York] 2025-01-01T12:33 2024-01-01T12:30:00.123+05:00]
+#^^^ source.nushell keyword.other.nushell
+#   ^ source.nushell
+#    ^^^^^ source.nushell variable.other.nushell
+#         ^ source.nushell
+#          ^ source.nushell keyword.operator.expression.assignment.nushell
+#           ^ source.nushell
+#            ^ source.nushell meta.table.nushell meta.brace.square.begin.nushell
+#             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.nushell meta.table.nushell constant.numeric.nushell
+#                                         ^ source.nushell meta.table.nushell
+#                                          ^^^^^^^^^^^^^^^^ source.nushell meta.table.nushell constant.numeric.nushell
+#                                                          ^ source.nushell meta.table.nushell
+#                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.nushell meta.table.nushell constant.numeric.nushell
+#                                                                                        ^ source.nushell meta.table.nushell meta.brace.square.end.nushell
+>let cells = [$rec.nested?.a $rec.NAME! $rec."quoted key" $lst.0 $ünï.x]
+#^^^ source.nushell keyword.other.nushell
+#   ^ source.nushell
+#    ^^^^^ source.nushell variable.other.nushell
+#         ^ source.nushell
+#          ^ source.nushell keyword.operator.expression.assignment.nushell
+#           ^ source.nushell
+#            ^ source.nushell meta.table.nushell meta.brace.square.begin.nushell
+#             ^^^^ source.nushell meta.table.nushell variable.other.nushell
+#                 ^^^^^^^^^^ source.nushell meta.table.nushell variable.other.member.nushell
+#                           ^ source.nushell meta.table.nushell
+#                            ^^^^ source.nushell meta.table.nushell variable.other.nushell
+#                                ^^^^^^ source.nushell meta.table.nushell variable.other.member.nushell
+#                                      ^ source.nushell meta.table.nushell
+#                                       ^^^^ source.nushell meta.table.nushell variable.other.nushell
+#                                           ^^^^^^^^^^^^^ source.nushell meta.table.nushell variable.other.member.nushell
+#                                                        ^ source.nushell meta.table.nushell
+#                                                         ^^^^ source.nushell meta.table.nushell variable.other.nushell
+#                                                             ^^ source.nushell meta.table.nushell variable.other.member.nushell
+#                                                               ^ source.nushell meta.table.nushell
+#                                                                ^^^^ source.nushell meta.table.nushell variable.other.nushell
+#                                                                    ^^ source.nushell meta.table.nushell variable.other.member.nushell
+#                                                                      ^ source.nushell meta.table.nushell meta.brace.square.end.nushell
+>ls --all=true | where size > 1kb; "ff" | into int --radix=16
+#^^ source.nushell meta.command.nushell support.function.builtin.nushell
+#  ^ source.nushell meta.command.nushell
+#   ^^ source.nushell meta.command.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
+#     ^^^ source.nushell meta.command.nushell variable.parameter.nushell
+#        ^ source.nushell meta.command.nushell variable.parameter.nushell punctuation.separator.flag-value.nushell
+#         ^^^^ source.nushell meta.command.nushell constant.language.nushell
+#             ^ source.nushell meta.command.nushell
+#              ^ source.nushell keyword.control.pipe.nushell
+#               ^ source.nushell
+#                ^^^^^ source.nushell meta.command.nushell support.function.builtin.nushell
+#                     ^ source.nushell meta.command.nushell
+#                      ^^^^ source.nushell meta.command.nushell string.bare.nushell
+#                          ^ source.nushell meta.command.nushell
+#                           ^ source.nushell meta.command.nushell keyword.operator.expression.comparison.nushell
+#                            ^ source.nushell meta.command.nushell
+#                             ^^^ source.nushell meta.command.nushell constant.numeric.nushell
+#                                ^^ source.nushell
+#                                  ^ source.nushell string.quoted.double.nushell punctuation.definition.string.begin.nushell
+#                                   ^^ source.nushell string.quoted.double.nushell
+#                                     ^ source.nushell string.quoted.double.nushell punctuation.definition.string.end.nushell
+#                                      ^ source.nushell
+#                                       ^ source.nushell keyword.control.pipe.nushell
+#                                        ^ source.nushell
+#                                         ^^^^^^^^ source.nushell meta.command.nushell support.function.builtin.nushell
+#                                                 ^ source.nushell meta.command.nushell
+#                                                  ^^ source.nushell meta.command.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
+#                                                    ^^^^^ source.nushell meta.command.nushell variable.parameter.nushell
+#                                                         ^ source.nushell meta.command.nushell variable.parameter.nushell punctuation.separator.flag-value.nushell
+#                                                          ^^ source.nushell meta.command.nushell constant.numeric.nushell
+>if $x.type == string { $"value: ($x.type) \(literal\)" }
+#^^ source.nushell keyword.control.nushell
+#  ^ source.nushell
+#   ^^ source.nushell variable.other.nushell
+#     ^^^^^ source.nushell variable.other.member.nushell
+#          ^ source.nushell
+#           ^^ source.nushell keyword.operator.expression.comparison.nushell
+#             ^ source.nushell
+#              ^^^^^^ source.nushell string.bare.nushell
+#                    ^ source.nushell
+#                     ^ source.nushell meta.expression.braced.nushell punctuation.section.block.begin.bracket.curly.nushell
+#                      ^ source.nushell meta.expression.braced.nushell
+#                       ^^ source.nushell meta.expression.braced.nushell string.interpolated.double.nushell punctuation.definition.string.begin.nushell
+#                         ^^^^^^^ source.nushell meta.expression.braced.nushell string.interpolated.double.nushell
+#                                ^ source.nushell meta.expression.braced.nushell string.interpolated.double.nushell meta.embedded.line.nushell punctuation.section.embedded.begin.nushell
+#                                 ^^ source.nushell meta.expression.braced.nushell string.interpolated.double.nushell meta.embedded.line.nushell variable.other.nushell
+#                                   ^^^^^ source.nushell meta.expression.braced.nushell string.interpolated.double.nushell meta.embedded.line.nushell variable.other.member.nushell
+#                                        ^ source.nushell meta.expression.braced.nushell string.interpolated.double.nushell meta.embedded.line.nushell punctuation.section.embedded.end.nushell
+#                                         ^ source.nushell meta.expression.braced.nushell string.interpolated.double.nushell
+#                                          ^^ source.nushell meta.expression.braced.nushell string.interpolated.double.nushell constant.character.escape.nushell
+#                                            ^^^^^^^ source.nushell meta.expression.braced.nushell string.interpolated.double.nushell
+#                                                   ^^ source.nushell meta.expression.braced.nushell string.interpolated.double.nushell constant.character.escape.nushell
+#                                                     ^ source.nushell meta.expression.braced.nushell string.interpolated.double.nushell punctuation.definition.string.end.nushell
+#                                                      ^ source.nushell meta.expression.braced.nushell
+#                                                       ^ source.nushell meta.expression.braced.nushell punctuation.section.block.end.bracket.curly.nushell
+>^echo hi; echo hi; ansi red; cargo build e>| lines
+#^ source.nushell meta.command.nushell keyword.operator.nushell
+# ^^^^ source.nushell meta.command.nushell entity.name.function.external.nushell
+#     ^ source.nushell meta.command.nushell
+#      ^^ source.nushell meta.command.nushell string.bare.nushell
+#        ^^ source.nushell
+#          ^^^^ source.nushell meta.command.nushell support.function.builtin.nushell
+#              ^ source.nushell meta.command.nushell
+#               ^^ source.nushell meta.command.nushell string.bare.nushell
+#                 ^^ source.nushell
+#                   ^^^^ source.nushell meta.command.nushell support.function.builtin.nushell
+#                       ^ source.nushell meta.command.nushell
+#                        ^^^ source.nushell meta.command.nushell string.bare.nushell
+#                           ^^ source.nushell
+#                             ^^^^^ source.nushell meta.command.nushell entity.name.function.nushell
+#                                  ^ source.nushell meta.command.nushell
+#                                   ^^^^^ source.nushell meta.command.nushell string.bare.nushell
+#                                        ^ source.nushell meta.command.nushell
+#                                         ^^^ source.nushell meta.command.nushell keyword.control.redirection.nushell
+#                                            ^ source.nushell
+#                                             ^^^^^ source.nushell meta.command.nushell support.function.builtin.nushell
+>let r = {name: "nu", "quoted key": 1, $"k(1)": 2}
+#^^^ source.nushell keyword.other.nushell
+#   ^ source.nushell
+#    ^ source.nushell variable.other.nushell
+#     ^ source.nushell
+#      ^ source.nushell keyword.operator.expression.assignment.nushell
+#       ^ source.nushell
+#        ^ source.nushell meta.expression.braced.nushell punctuation.section.block.begin.bracket.curly.nushell
+#         ^^^^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell meta.object-literal.key.nushell
+#             ^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell punctuation.separator.key-value.nushell
+#              ^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell
+#               ^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell string.quoted.double.nushell punctuation.definition.string.begin.nushell
+#                ^^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell string.quoted.double.nushell
+#                  ^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell string.quoted.double.nushell punctuation.definition.string.end.nushell
+#                   ^^ source.nushell meta.expression.braced.nushell
+#                     ^^^^^^^^^^^^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell meta.object-literal.key.nushell
+#                                 ^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell punctuation.separator.key-value.nushell
+#                                  ^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell
+#                                   ^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell constant.numeric.nushell
+#                                    ^^ source.nushell meta.expression.braced.nushell
+#                                      ^^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell meta.object-literal.key.nushell
+#                                        ^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell meta.object-literal.key.nushell
+#                                         ^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell meta.object-literal.key.nushell meta.expression.parenthesis.nushell meta.brace.round.begin.nushell
+#                                          ^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell meta.object-literal.key.nushell meta.expression.parenthesis.nushell constant.numeric.nushell
+#                                           ^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell meta.object-literal.key.nushell meta.expression.parenthesis.nushell meta.brace.round.end.nushell
+#                                            ^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell meta.object-literal.key.nushell
+#                                             ^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell punctuation.separator.key-value.nushell
+#                                              ^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell
+#                                               ^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell constant.numeric.nushell
+#                                                ^ source.nushell meta.expression.braced.nushell punctuation.section.block.end.bracket.curly.nushell
+>def "nu-complete modes" [] { [fast slow] }
+#^^^ source.nushell storage.type.function.nushell
+#   ^ source.nushell
+#    ^^^^^^^^^^^^^^^^^^^ source.nushell entity.name.function.nushell
+#                       ^ source.nushell
+#                        ^ source.nushell meta.function.parameters.nushell meta.brace.square.begin.nushell
+#                         ^ source.nushell meta.function.parameters.nushell meta.brace.square.end.nushell
+#                          ^ source.nushell
+#                           ^ source.nushell meta.function.body.nushell punctuation.definition.function.begin.nushell
+#                            ^ source.nushell meta.function.body.nushell
+#                             ^ source.nushell meta.function.body.nushell meta.table.nushell meta.brace.square.begin.nushell
+#                              ^^^^ source.nushell meta.function.body.nushell meta.table.nushell string.bare.nushell
+#                                  ^ source.nushell meta.function.body.nushell meta.table.nushell
+#                                   ^^^^ source.nushell meta.function.body.nushell meta.table.nushell string.bare.nushell
+#                                       ^ source.nushell meta.function.body.nushell meta.table.nushell meta.brace.square.end.nushell
+#                                        ^ source.nushell meta.function.body.nushell
+#                                         ^ source.nushell meta.function.body.nushell punctuation.definition.function.end.nushell
+>@example "add one" { add-one 1 } --result 2
+#^ source.nushell meta.attribute.nushell punctuation.definition.decorator.nushell
+# ^^^^^^^ source.nushell meta.attribute.nushell entity.name.function.decorator.nushell
+#        ^ source.nushell meta.attribute.nushell
+#         ^ source.nushell meta.attribute.nushell string.quoted.double.nushell punctuation.definition.string.begin.nushell
+#          ^^^ source.nushell meta.attribute.nushell string.quoted.double.nushell
+#             ^ source.nushell meta.attribute.nushell string.quoted.double.nushell
+#              ^^^ source.nushell meta.attribute.nushell string.quoted.double.nushell
+#                 ^ source.nushell meta.attribute.nushell string.quoted.double.nushell punctuation.definition.string.end.nushell
+#                  ^ source.nushell meta.attribute.nushell
+#                   ^ source.nushell meta.attribute.nushell meta.expression.braced.nushell punctuation.section.block.begin.bracket.curly.nushell
+#                    ^ source.nushell meta.attribute.nushell meta.expression.braced.nushell
+#                     ^^^^^^^ source.nushell meta.attribute.nushell meta.expression.braced.nushell meta.command.nushell entity.name.function.nushell
+#                            ^ source.nushell meta.attribute.nushell meta.expression.braced.nushell meta.command.nushell
+#                             ^ source.nushell meta.attribute.nushell meta.expression.braced.nushell meta.command.nushell constant.numeric.nushell
+#                              ^ source.nushell meta.attribute.nushell meta.expression.braced.nushell meta.command.nushell
+#                               ^ source.nushell meta.attribute.nushell meta.expression.braced.nushell punctuation.section.block.end.bracket.curly.nushell
+#                                ^ source.nushell meta.attribute.nushell
+#                                 ^^ source.nushell meta.attribute.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
+#                                   ^^^^^^ source.nushell meta.attribute.nushell variable.parameter.nushell
+#                                         ^ source.nushell meta.attribute.nushell
+#                                          ^ source.nushell meta.attribute.nushell constant.numeric.nushell
+>@search-terms [add plus]
+#^ source.nushell meta.attribute.nushell punctuation.definition.decorator.nushell
+# ^^^^^^^^^^^^ source.nushell meta.attribute.nushell entity.name.function.decorator.nushell
+#             ^ source.nushell meta.attribute.nushell
+#              ^ source.nushell meta.attribute.nushell meta.table.nushell meta.brace.square.begin.nushell
+#               ^^^ source.nushell meta.attribute.nushell meta.table.nushell string.bare.nushell
+#                  ^ source.nushell meta.attribute.nushell meta.table.nushell
+#                   ^^^^ source.nushell meta.attribute.nushell meta.table.nushell string.bare.nushell
+#                       ^ source.nushell meta.attribute.nushell meta.table.nushell meta.brace.square.end.nushell
+>def add-one [
+#^^^ source.nushell storage.type.function.nushell
+#   ^ source.nushell
+#    ^^^^^^^ source.nushell entity.name.function.nushell
+#           ^ source.nushell
+#            ^ source.nushell meta.function.parameters.nushell meta.brace.square.begin.nushell
+>    x: int@[1 2 3]  # inline completion list
+#^^^^ source.nushell meta.function.parameters.nushell
+#    ^ source.nushell meta.function.parameters.nushell variable.parameter.nushell
+#     ^^ source.nushell meta.function.parameters.nushell
+#       ^^^ source.nushell meta.function.parameters.nushell entity.name.type.nushell
+#          ^ source.nushell meta.function.parameters.nushell
+#           ^ source.nushell meta.function.parameters.nushell meta.brace.square.begin.nushell
+#            ^ source.nushell meta.function.parameters.nushell constant.numeric.nushell
+#             ^ source.nushell meta.function.parameters.nushell
+#              ^ source.nushell meta.function.parameters.nushell constant.numeric.nushell
+#               ^ source.nushell meta.function.parameters.nushell
+#                ^ source.nushell meta.function.parameters.nushell constant.numeric.nushell
+#                 ^ source.nushell meta.function.parameters.nushell meta.brace.square.end.nushell
+#                  ^^ source.nushell meta.function.parameters.nushell
+#                    ^^^^^^^^^^^^^^^^^^^^^^^^ source.nushell meta.function.parameters.nushell comment.nushell
+>    --unit (-u): string@units = "b"
+#^^^^ source.nushell meta.function.parameters.nushell
+#    ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
+#      ^^^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell
+#          ^^ source.nushell meta.function.parameters.nushell
+#            ^ source.nushell meta.function.parameters.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
+#             ^ source.nushell meta.function.parameters.nushell variable.parameter.nushell
+#              ^ source.nushell meta.function.parameters.nushell
+#               ^^ source.nushell meta.function.parameters.nushell
+#                 ^^^^^^ source.nushell meta.function.parameters.nushell entity.name.type.nushell
+#                       ^ source.nushell meta.function.parameters.nushell
+#                        ^^^^^ source.nushell meta.function.parameters.nushell entity.name.function.nushell
+#                             ^ source.nushell meta.function.parameters.nushell
+#                              ^ source.nushell meta.function.parameters.nushell default.value.nushell keyword.operator.expression.assignment.nushell
+#                               ^ source.nushell meta.function.parameters.nushell default.value.nushell
+#                                ^ source.nushell meta.function.parameters.nushell default.value.nushell string.quoted.double.nushell punctuation.definition.string.begin.nushell
+#                                 ^ source.nushell meta.function.parameters.nushell default.value.nushell string.quoted.double.nushell
+#                                  ^ source.nushell meta.function.parameters.nushell default.value.nushell string.quoted.double.nushell punctuation.definition.string.end.nushell
+>    --mode: string@"nu-complete modes"
+#^^^^ source.nushell meta.function.parameters.nushell
+#    ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
+#      ^^^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell
+#          ^^ source.nushell meta.function.parameters.nushell
+#            ^^^^^^ source.nushell meta.function.parameters.nushell entity.name.type.nushell
+#                  ^ source.nushell meta.function.parameters.nushell
+#                   ^ source.nushell meta.function.parameters.nushell string.quoted.double.nushell punctuation.definition.string.begin.nushell
+#                    ^^ source.nushell meta.function.parameters.nushell string.quoted.double.nushell
+#                      ^ source.nushell meta.function.parameters.nushell string.quoted.double.nushell
+#                       ^^^^^^^^ source.nushell meta.function.parameters.nushell string.quoted.double.nushell
+#                               ^ source.nushell meta.function.parameters.nushell string.quoted.double.nushell
+#                                ^^^^^ source.nushell meta.function.parameters.nushell string.quoted.double.nushell
+#                                     ^ source.nushell meta.function.parameters.nushell string.quoted.double.nushell punctuation.definition.string.end.nushell
+>    --level: int@$LEVELS
+#^^^^ source.nushell meta.function.parameters.nushell
+#    ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
+#      ^^^^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell
+#           ^^ source.nushell meta.function.parameters.nushell
+#             ^^^ source.nushell meta.function.parameters.nushell entity.name.type.nushell
+#                ^ source.nushell meta.function.parameters.nushell
+#                 ^^^^^^^ source.nushell meta.function.parameters.nushell variable.other.nushell
+>    --attrs(-@)
+#^^^^ source.nushell meta.function.parameters.nushell
+#    ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
+#      ^^^^^^^^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell
+>    ...rest: string
+#^^^^ source.nushell meta.function.parameters.nushell
+#    ^^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell keyword.operator.expression.spread.nushell
+#       ^^^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell
+#           ^^ source.nushell meta.function.parameters.nushell
+#             ^^^^^^ source.nushell meta.function.parameters.nushell entity.name.type.nushell
+>]: [int -> int, nothing -> int] { $x + 1 }
+#^ source.nushell meta.function.parameters.nushell meta.brace.square.end.nushell
+# ^ source.nushell punctuation.definition.in-out.nushell
+#  ^ source.nushell
+#   ^ source.nushell meta.brace.square.begin.nushell
+#    ^^^ source.nushell entity.name.type.nushell
+#       ^ source.nushell
+#        ^^ source.nushell keyword.operator.nushell
+#          ^ source.nushell
+#           ^^^ source.nushell entity.name.type.nushell
+#              ^ source.nushell punctuation.separator.nushell
+#               ^ source.nushell
+#                ^^^^^^^ source.nushell entity.name.type.nushell
+#                       ^ source.nushell
+#                        ^^ source.nushell keyword.operator.nushell
+#                          ^ source.nushell
+#                           ^^^ source.nushell entity.name.type.nushell
+#                              ^ source.nushell meta.brace.square.end.nushell
+#                               ^ source.nushell
+#                                ^ source.nushell meta.function.body.nushell punctuation.definition.function.begin.nushell
+#                                 ^ source.nushell meta.function.body.nushell
+#                                  ^^ source.nushell meta.function.body.nushell variable.other.nushell
+#                                    ^ source.nushell meta.function.body.nushell
+#                                     ^ source.nushell meta.function.body.nushell keyword.operator.expression.arithmetic.nushell
+#                                      ^ source.nushell meta.function.body.nushell
+#                                       ^ source.nushell meta.function.body.nushell constant.numeric.nushell
+#                                        ^ source.nushell meta.function.body.nushell
+#                                         ^ source.nushell meta.function.body.nushell punctuation.definition.function.end.nushell
+>
