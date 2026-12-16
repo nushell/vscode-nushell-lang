@@ -65,6 +65,16 @@
         }
       }
     ],
+    "semanticTokenScopes": [
+      {
+        "language": "nushell",
+        "scopes": {
+          "function": [
+            "support.function.builtin.nushell"
+          ]
+        }
+      }
+    ],
     "keybindings": [
       {
         "command": "nushell.openDocs",
