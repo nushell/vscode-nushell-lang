@@ -120,7 +120,7 @@
           "description": "Traces the communication between VS Code and the language server."
         },
         "nushellLanguageServer.nushellExecutablePath": {
-          "scope": "resource",
+          "scope": "machine-overridable",
           "type": "string",
           "default": "nu",
           "description": "Path to the `nu` executable used by the language server, the terminal profile and the debugger. When left at `nu`, the extension uses `nu` from PATH."
@@ -136,7 +136,8 @@
           "description": "Time-travel debugging: record execution history so Step Back / Reverse Continue can revisit any line the script ran through (not just breakpoints). Records a lightweight state snapshot per line; turn off to record only at stops if a very hot loop makes recording costly."
         },
         "nushellDebugger.timeTravelMaxSteps": {
-          "type": "number",
+          "type": "integer",
+          "minimum": 1,
           "default": 10000,
           "description": "Maximum number of recorded steps kept for time travel (a ring buffer). Older steps are dropped once the limit is reached, so Reverse can go back at most this many steps."
         },
@@ -195,7 +196,7 @@
               },
               "cwd": {
                 "type": "string",
-                "description": "Working directory ($env.PWD) for the script.",
+                "description": "Working directory ($env.PWD) for the script. A relative path is resolved against the workspace folder. When omitted, the script runs in its own directory.",
                 "default": "${workspaceFolder}"
               },
               "args": {
@@ -212,7 +213,7 @@
               },
               "stopOnEntry": {
                 "type": "boolean",
-                "description": "Pause on the first instruction.",
+                "description": "Pause on the first instruction. With `def main`, it pauses on the call to `main`; Step Into to enter it.",
                 "default": false
               },
               "timeTravel": {
@@ -220,7 +221,8 @@
                 "description": "Record execution history for Step Back / Reverse Continue. Defaults to the `nushellDebugger.timeTravel` setting."
               },
               "timeTravelMaxSteps": {
-                "type": "number",
+                "type": "integer",
+                "minimum": 1,
                 "description": "Maximum number of recorded steps kept for time travel. Defaults to the `nushellDebugger.timeTravelMaxSteps` setting."
               }
             }
@@ -281,7 +283,7 @@
     "compile": "npm run esbuild && npm run esbuild-webview && npm run copy-assets",
     "install": "cd client && npm install && cd ..",
     "watch": "npm run copy-assets && npm run esbuild-webview && npm run esbuild-base -- --sourcemap --watch",
-    "lint": "npx eslint ./client/src/extension.ts",
+    "lint": "eslint client/src",
     "compile:test": "tsc -p client",
     "test": "npm run compile:test && node ./scripts/e2e.js",
     "test:unit": "node -e \"require('fs').rmSync('client/out-unit',{recursive:true,force:true})\" && tsc -p client/tsconfig.unit.json && cd client/out-unit && node --test",
