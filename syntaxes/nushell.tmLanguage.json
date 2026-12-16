@@ -3,6 +3,7 @@
   "name": "nushell",
   "scopeName": "source.nushell",
   "patterns": [
+    { "include": "#attribute" },
     { "include": "#define-variable" },
     { "include": "#define-alias" },
     { "include": "#define-type" },
@@ -14,6 +15,20 @@
     { "include": "#comment" }
   ],
   "repository": {
+    "attribute": {
+      "comment": "An attribute such as @example or @search-terms, which calls the `attr <name>` command.",
+      "begin": "^\\s*(@)([\\w\\-]+)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.decorator.nushell" },
+        "2": { "name": "entity.name.function.decorator.nushell" }
+      },
+      "end": "(?=;)|$",
+      "name": "meta.attribute.nushell",
+      "patterns": [
+        { "include": "#parameters" },
+        { "include": "#value" }
+      ]
+    },
     "string": {
       "patterns": [
         { "include": "#string-single-quote" },
@@ -99,7 +114,7 @@
           "name": "constant.character.escape.nushell"
         },
         { "include": "#string-escape" },
-        { "include": "#paren-expression" }
+        { "include": "#string-interpolation" }
       ]
     },
     "string-interpolated-single": {
@@ -112,11 +127,23 @@
         "0": { "name": "punctuation.definition.string.end.nushell" }
       },
       "name": "string.interpolated.single.nushell",
-      "patterns": [{ "include": "#paren-expression" }]
+      "patterns": [{ "include": "#string-interpolation" }]
+    },
+    "string-interpolation": {
+      "begin": "\\(",
+      "beginCaptures": {
+        "0": { "name": "punctuation.section.embedded.begin.nushell" }
+      },
+      "end": "\\)",
+      "endCaptures": {
+        "0": { "name": "punctuation.section.embedded.end.nushell" }
+      },
+      "name": "meta.embedded.line.nushell",
+      "patterns": [{ "include": "#expression" }]
     },
     "control-keywords": {
       "comment": "Regex generated with list-to-tree (https://github.com/glcraft/list-to-tree)",
-      "match": "(?<![0-9a-zA-Z_\\-.\\/:\\\\])(?:break|continue|else(?: if)?|for|if|loop|mut|return|try|while)(?![0-9a-zA-Z_\\-.\\/:\\\\])",
+      "match": "(?<![0-9a-zA-Z_\\-.\\/:\\\\])(?:break|c(?:atch|ontinue)|else(?: if)?|f(?:inally|or)|if|loop|match|return|try|while)(?![0-9a-zA-Z_\\-.\\/:\\\\])",
       "name": "keyword.control.nushell"
     },
     "comment": {
@@ -128,14 +155,16 @@
       "name": "keyword.other.nushell"
     },
     "parameters": {
-      "match": "(?<=\\s)(-{1,2})[a-zA-Z_][\\w-]*",
+      "match": "(?<=\\s)(-{1,2})[a-zA-Z_][\\w-]*(=)?",
       "name": "variable.parameter.nushell",
       "captures": {
-        "1": { "name": "keyword.control.nushell" }
+        "1": { "name": "punctuation.definition.parameter.nushell" },
+        "2": { "name": "punctuation.separator.flag-value.nushell" }
       }
     },
     "variables": {
-      "match": "(\\$[a-zA-Z0-9_]+)((?:\\.(?:[\\w-]+|\"[\\w\\- ]+\"))*)",
+      "comment": "A variable name is any run of bytes nushell's is_identifier accepts; a cell path member may end in ? (optional) and ! (case-insensitive).",
+      "match": "(\\$[^\\s.\\[\\](){}+\\-*^%/=!<>&|,;:\"'`#?]+)((?:\\.(?:\"(?:[^\"\\\\]|\\\\.)*\"|'[^']*'|`[^`]*`|[^\\s.?!\\[\\](){}|;,\"'`]+)[?!]{0,2})*)",
       "captures": {
         "1": {
           "patterns": [
@@ -147,20 +176,21 @@
           ]
         },
         "2": {
-          "name": "variable.other.nushell"
+          "name": "variable.other.member.nushell"
         }
       }
     },
     "variable-fields": {
-      "match": "(?<=\\)|\\}|\\])(?:\\.(?:[\\w-]+|\"[\\w\\- ]+\"))+",
-      "name": "variable.other.nushell"
+      "match": "(?<=\\)|\\}|\\])(?:\\.(?:\"(?:[^\"\\\\]|\\\\.)*\"|'[^']*'|`[^`]*`|[^\\s.?!\\[\\](){}|;,\"'`]+)[?!]{0,2})+",
+      "name": "variable.other.member.nushell"
     },
     "internal-variables": {
       "match": "\\$(?:nu|env|in)\\b",
       "name": "variable.language.nushell"
     },
     "datetime": {
-      "match": "\\b\\d{4}-\\d{2}-\\d{2}(?:T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[+-]\\d{2}:\\d{2}|Z)?)?\\b",
+      "comment": "Mirrors has_date_literal_shape: a date, optionally a time with or without seconds, an offset, and an RFC 9557 [zone] annotation.",
+      "match": "(?<![\\w.\\-])\\d{4}-\\d{2}-\\d{2}(?:[Tt]\\d{2}:\\d{2}(?::\\d{2}(?:\\.\\d+)?)?(?:[+-]\\d{2}:\\d{2}|[Zz])?)?(?:\\[!?[\\w/+\\-:]+\\])?(?=$|[\\s,;|)\\]}])",
       "name": "constant.numeric.nushell"
     },
     "numbers-hexa": {
@@ -176,7 +206,8 @@
       "name": "constant.numeric.nushell"
     },
     "numbers": {
-      "match": "(?<![\\w-])_*+[-+]?_*+(?:(?i:NaN|infinity|inf)_*+|(?:\\d[\\d_]*+\\.?|\\._*+\\d)[\\d_]*+(?i:E_*+[-+]?_*+\\d[\\d_]*+)?)(?i:ns|us|µs|ms|sec|min|hr|day|wk|b|kb|mb|gb|tb|pb|eb|kib|mib|gib|tib|pib|eib)?(?:(?![\\w.])|(?=\\.\\.))",
+      "comment": "Special floats are exactly inf, nan or NaN (SPECIAL_FLOAT_NAMES). Duration units are case-sensitive; filesize units are not.",
+      "match": "(?<![\\w-])(?:[-+]?(?:inf|nan|NaN)|_*+[-+]?_*+(?:\\d[\\d_]*+\\.?|\\._*+\\d)[\\d_]*+(?i:E_*+[-+]?_*+\\d[\\d_]*+)?(?:ns|us|µs|μs|ms|sec|min|hr|day|wk|(?i:b|kb|mb|gb|tb|pb|eb|kib|mib|gib|tib|pib|eib))?)(?:(?![\\w.])|(?=\\.\\.))",
       "name": "constant.numeric.nushell"
     },
     "binary": {
@@ -187,7 +218,7 @@
       },
       "end": "\\]",
       "endCaptures": {
-        "0": { "name": "meta.brace.square.begin.nushell" }
+        "0": { "name": "meta.brace.square.end.nushell" }
       },
       "name": "constant.binary.nushell",
       "patterns": [
@@ -211,23 +242,33 @@
     },
     "spread": {
       "match": "\\.\\.\\.(?=[^\\s\\]}])",
-      "name": "keyword.control.nushell"
+      "name": "keyword.operator.expression.spread.nushell"
     },
     "ranges": {
       "match": "\\.\\.<?",
-      "name": "keyword.control.nushell"
+      "name": "keyword.operator.expression.range.nushell"
     },
     "operators-word": {
-      "match": "(?<= |\\()(?:mod|in|not-(?:in|like|has)|not|and|or|xor|bit-(?:or|and|xor|shl|shr)|starts-with|ends-with|like|has)(?= |\\)|$)",
-      "name": "keyword.control.nushell"
+      "comment": "The word operators of operator_from_bytes in nu-parser, plus the unary `not`.",
+      "match": "(?:(?<=[ (])|^)(?:(and|or|xor|not)|(mod)|(bit-(?:and|or|xor|shl|shr))|(in|has|like|starts-with|ends-with|not-(?:in|has|like|starts-with|ends-with)|older-than|newer-than))(?= |\\)|$)",
+      "captures": {
+        "1": { "name": "keyword.operator.expression.logical.nushell" },
+        "2": { "name": "keyword.operator.expression.arithmetic.nushell" },
+        "3": { "name": "keyword.operator.expression.bitwise.nushell" },
+        "4": { "name": "keyword.operator.expression.comparison.nushell" }
+      }
     },
     "operators-symbols": {
-      "match": "(?<= )(?:(?:\\+|\\-|\\*|\\/)=?|\\/\\/|\\*\\*|!=|[<>=]=?|[!=]~|\\+\\+=?)(?= |$)",
-      "name": "keyword.control.nushell"
+      "match": "(?<= )(?:(=|\\+=|-=|\\*=|/=|\\+\\+=)|(==|!=|<=?|>=?|=~|!~)|(\\+\\+|\\+|-|\\*\\*|\\*|//|/))(?= |$)",
+      "captures": {
+        "1": { "name": "keyword.operator.expression.assignment.nushell" },
+        "2": { "name": "keyword.operator.expression.comparison.nushell" },
+        "3": { "name": "keyword.operator.expression.arithmetic.nushell" }
+      }
     },
     "operators-redirection": {
       "match": "(?<= )(?:o\\+e|e\\+o|out\\+err|err\\+out|o|e|out|err)(?:>>?|>\\|)(?= |$)",
-      "name": "keyword.control.nushell"
+      "name": "keyword.control.redirection.nushell"
     },
     "operators": {
       "patterns": [
@@ -293,10 +334,11 @@
     "function-parameter": {
       "patterns": [
         {
-          "match": "(-{0,2}|\\.{3})[\\w-]+(?:\\((-[\\w?])\\))?",
+          "match": "(?:(-{1,2})|(\\.{3}))?[\\w-]+(?:\\((-[^\\s)])\\))?",
           "name": "variable.parameter.nushell",
           "captures": {
-            "1": { "name": "keyword.control.nushell" }
+            "1": { "name": "punctuation.definition.parameter.nushell" },
+            "2": { "name": "keyword.operator.expression.spread.nushell" }
           }
         },
         {
@@ -305,13 +347,42 @@
           "patterns": [{ "include": "#types" }]
         },
         {
-          "begin": "@(?=\"|')",
+          "comment": "A custom completer: string@\"cmd\", string@cmd, string@$const or an inline list string@[a b].",
+          "begin": "(?<=[\\w>])@(?=\"|')",
           "end": "(?<=\"|')",
           "patterns": [{ "include": "#string" }]
         },
         {
+          "match": "(?<=[\\w>])@(\\$[^\\s,\\]#|)]+|[^\\s,\\[\\]#\"'$|)][^\\s,\\]#|)]*)",
+          "captures": {
+            "1": {
+              "patterns": [
+                { "include": "#variables" },
+                { "match": ".+", "name": "entity.name.function.nushell" }
+              ]
+            }
+          }
+        },
+        {
+          "begin": "(?<=[\\w>])@(\\[)",
+          "beginCaptures": {
+            "1": { "name": "meta.brace.square.begin.nushell" }
+          },
+          "end": "\\]",
+          "endCaptures": {
+            "0": { "name": "meta.brace.square.end.nushell" }
+          },
+          "patterns": [
+            { "include": "#value" },
+            { "match": ",", "name": "punctuation.separator.nushell" }
+          ]
+        },
+        {
           "name": "default.value.nushell",
-          "begin": "=\\s*",
+          "begin": "(=)\\s*",
+          "beginCaptures": {
+            "1": { "name": "keyword.operator.expression.assignment.nushell" }
+          },
           "end": "(?=(?:\\s+-{0,2}[\\w-]+)|(?:\\s*(?:,|\\]|\\||#|$)))",
           "patterns": [{ "include": "#value" }]
         }
@@ -513,20 +584,16 @@
       ]
     },
     "for-loop": {
-      "begin": "\\b(for)\\s+(\\$?\\w+)\\s+(in)\\s+(.+)\\s*(\\{)",
+      "comment": "The loop ends with its block, so the iterable can hold its own brackets and braces.",
+      "begin": "\\b(for)\\s+(\\$?\\w+)\\s+(in)\\b",
       "beginCaptures": {
-        "1": { "name": "keyword.other.nushell" },
+        "1": { "name": "keyword.control.nushell" },
         "2": { "name": "variable.other.nushell" },
-        "3": { "name": "keyword.other.nushell" },
-        "4": { "patterns": [{ "include": "#value" }] },
-        "5": { "name": "punctuation.section.block.begin.bracket.curly.nushell" }
+        "3": { "name": "keyword.control.nushell" }
       },
-      "end": "\\}",
-      "endCaptures": {
-        "0": { "name": "punctuation.section.block.end.bracket.curly.nushell" }
-      },
+      "end": "(?<=\\})",
       "name": "meta.for-loop.nushell",
-      "patterns": [{ "include": "source.nushell" }]
+      "patterns": [{ "include": "#value" }]
     },
     "paren-expression": {
       "begin": "\\(",
@@ -552,17 +619,23 @@
       "name": "meta.expression.braced.nushell",
       "patterns": [
         {
-          "begin": "(?<=\\{)\\s*\\|",
+          "begin": "(?<=\\{)\\s*(\\|)",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.parameters.begin.nushell" }
+          },
           "end": "\\|",
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.parameters.end.nushell" }
+          },
           "name": "meta.closure.parameters.nushell",
           "patterns": [{ "include": "#function-parameter" }]
         },
         {
           "comment": "Blocks and closures are also scanned by this rule, so the negative lookahead keeps a datetime like 2024-01-01T00:00:00Z from being split into key and value.",
-          "begin": "(?!\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2})([^\\s:,|;(){}\\[\"'$#][^\\s:,|;(){}\\[\"']*)\\s*(:)\\s*",
+          "begin": "(?!\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2})([^\\s:,|;(){}\\[\"'$#][^\\s:,|;(){}\\[\"']*)\\s*(:)\\s*",
           "beginCaptures": {
-            "1": { "name": "string.bare.nushell variable.other.nushell" },
-            "2": { "name": "keyword.control.nushell" }
+            "1": { "name": "meta.object-literal.key.nushell" },
+            "2": { "name": "punctuation.separator.key-value.nushell" }
           },
           "end": "(?=[,}])|(?<=[^\\s:])(?=\\s)",
           "name": "meta.record-entry.nushell",
@@ -571,12 +644,12 @@
         {
           "begin": "(\\$\"((?:[^\"\\\\]|\\\\.)*)\")\\s*(:)\\s*",
           "beginCaptures": {
-            "1": { "name": "variable.other.nushell" },
+            "1": { "name": "meta.object-literal.key.nushell" },
             "2": {
-              "name": "variable.other.nushell",
+              "name": "meta.object-literal.key.nushell",
               "patterns": [{ "include": "#paren-expression" }]
             },
-            "3": { "name": "keyword.control.nushell" }
+            "3": { "name": "punctuation.separator.key-value.nushell" }
           },
           "end": "(?=[,}])|(?<=[^\\s:])(?=\\s)",
           "name": "meta.record-entry.nushell",
@@ -585,8 +658,8 @@
         {
           "begin": "(\"(?:[^\"\\\\]|\\\\.)*\")\\s*(:)\\s*",
           "beginCaptures": {
-            "1": { "name": "string.quoted.double.nushell variable.other.nushell" },
-            "2": { "name": "keyword.control.nushell" }
+            "1": { "name": "meta.object-literal.key.nushell" },
+            "2": { "name": "punctuation.separator.key-value.nushell" }
           },
           "end": "(?=[,}])|(?<=[^\\s:])(?=\\s)",
           "name": "meta.record-entry.nushell",
@@ -595,12 +668,12 @@
         {
           "begin": "(\\$'([^']*)')\\s*(:)\\s*",
           "beginCaptures": {
-            "1": { "name": "variable.other.nushell" },
+            "1": { "name": "meta.object-literal.key.nushell" },
             "2": {
-              "name": "variable.other.nushell",
+              "name": "meta.object-literal.key.nushell",
               "patterns": [{ "include": "#paren-expression" }]
             },
-            "3": { "name": "keyword.control.nushell" }
+            "3": { "name": "punctuation.separator.key-value.nushell" }
           },
           "end": "(?=[,}])|(?<=[^\\s:])(?=\\s)",
           "name": "meta.record-entry.nushell",
@@ -609,8 +682,8 @@
         {
           "begin": "('[^']*')\\s*(:)\\s*",
           "beginCaptures": {
-            "1": { "name": "string.quoted.single.nushell variable.other.nushell" },
-            "2": { "name": "keyword.control.nushell" }
+            "1": { "name": "meta.object-literal.key.nushell" },
+            "2": { "name": "punctuation.separator.key-value.nushell" }
           },
           "end": "(?=[,}])|(?<=[^\\s:])(?=\\s)",
           "name": "meta.record-entry.nushell",
@@ -621,7 +694,7 @@
       ]
     },
     "define-variable": {
-      "match": "\\b(let|mut|(?:export\\s+)?const)\\s+(\\w+)(?:\\s*(:)\\s*([^=]+?))?\\s+(=)",
+      "match": "\\b(let|mut|(?:export\\s+)?const)\\s+(\\$?\\w+)(?:\\s*(:)\\s*([^=]+?))?\\s+(=)",
       "captures": {
         "1": { "name": "keyword.other.nushell" },
         "2": { "name": "variable.other.nushell" },
@@ -677,16 +750,20 @@
           "patterns": [
             { "include": "#control-keywords" },
             {
-              "match": "(?:ansi|char) \\w+",
+              "comment": "A name after ^ is always an external command, even when a builtin has the same name.",
+              "match": "(?<=\\^)([\\w.]+(?:-[\\w.!]+)*)(?: (.*))?",
               "captures": {
-                "0": { "name": "keyword.other.builtin.nushell" }
+                "1": { "name": "entity.name.function.external.nushell" },
+                "2": {
+                  "patterns": [{ "include": "#value" }]
+                }
               }
             },
             {
               "comment": "Regex generated with list-to-tree (https://github.com/glcraft/list-to-tree)",
-              "match": "(a(?:bbr(?: list)?|l(?:ias|l)|n(?:si(?: (?:gradient|link|strip))?|y)|ppend|st|ttr(?: (?:c(?:ategory|omplete(?: external)?)|deprecated|example|interactive|search-terms))?)|b(?:its(?: (?:and|not|or|ro(?:l|r)|sh(?:l|r)|xor))?|reak|ytes(?: (?:a(?:dd|t)|build|collect|ends-with|index-of|length|re(?:move|place|verse)|s(?:plit|tarts-with)))?)|c(?:al|d|h(?:ar|unk(?:-by|s))|l(?:ear|ip(?: (?:copy|paste))?)|o(?:l(?:lect|umns)|m(?:binations|mandline(?: (?:complete|edit|get-cursor|set-(?:cursor|prompt)))?|p(?:act|lete))|n(?:fig(?: (?:env|flatten|nu|reset|use-colors))?|st|tinue))|p)|d(?:ate(?: (?:f(?:ormat|rom-human)|humanize|list-timezone|now|to-timezone))?|e(?:bug(?: (?:e(?:nv|xperimental-options)|info|profile))?|code(?: (?:base(?:32(?:hex)?|64)|hex))?|f(?:ault)?|scribe|tect(?: (?:columns|type))?)|ifference|o|rop(?: (?:column|nth))?|t(?: (?:add|diff|format|now|part|to|utcnow))?|u)|e(?:ach(?: while)?|cho|moji|n(?:code(?: (?:base(?:32(?:hex)?|64)|hex))?|umerate)|rror(?: make)?|very|x(?:ec|it|p(?:l(?:ain|ore(?: (?:config|regex))?)|ort(?: (?:alias|const|def|extern|module|use)|-env)?)|tern))|f(?:i(?:l(?:e|l|ter)|nd|rst)|latten|or(?:mat(?: (?:bits|d(?:ate|uration)|filesize|number|pattern))?)?|rom(?: (?:csv|eml|i(?:cs|ni)|json|kdl|m(?:d|sgpack(?:z)?)|nuon|ods|p(?:arquet|list)|ssv|t(?:o(?:ml|on)|sv)|url|vcf|x(?:lsx|ml)|y(?:aml|ml)))?)|g(?:e(?:nerate|t)|lob|r(?:id|oup-by)|stat)|h(?:ash(?: (?:md5|sha(?:256|512)))?|e(?:aders|lp(?: (?:aliases|commands|e(?:scapes|xterns)|modules|operators|pipe-and-redirect))?)|i(?:de(?:-env)?|sto(?:gram|ry(?: (?:import|session))?))|ttp(?: (?:delete|get|head|options|p(?:atch|o(?:ol|st)|ut)))?)|i(?:dx(?: (?:d(?:irs|rop)|fi(?:les|nd)|init|s(?:earch|tatus)|watch))?|f|gnore|n(?:c|put(?: list(?:en)?)?|s(?:ert|pect)|t(?:er(?:leave|sect)|o(?: (?:b(?:inary|ool)|cell-path|d(?:atetime|uration)|f(?:ilesize|loat)|glob|int|matrix|record|s(?:emver(?:-range)?|qlite|tring)|value))?))|s-(?:admin|empty|not-empty|redirected|terminal)|tems)|j(?:o(?:b(?: (?:describe|flush|id|kill|list|recv|s(?:end|pawn)|unfreeze))?|in)|son path|walk)|k(?:eybindings(?: (?:default|list(?:en)?))?|ill)|l(?:ast|e(?:ngth|t(?:-env)?)|ines|o(?:ad-env|op)|s)|m(?:at(?:ch|h(?: (?:a(?:bs|rc(?:cos(?:h)?|sin(?:h)?|tan(?:h)?)|vg)|c(?:brt|eil|os(?:h)?)|exp|floor|l(?:n|og)|m(?:ax|edian|in|ode)|product|round|s(?:in(?:h)?|qrt|tddev|um)|tan(?:h)?|variance))?|rix(?: (?:add|get-(?:col|row)|i(?:dentity|nto-nu)|m(?:a(?:p|x)|ean|ultiply)|re(?:duce|shape)|s(?:cale|et-(?:col|row)|u(?:btract|m))|transpose|zeros))?)|e(?:rge(?: deep)?|tadata(?: (?:access|set))?)|k(?:dir|temp)|o(?:dule|ve)|ut|v)|nu-(?:check|highlight)|o(?:pen|verlay(?: (?:hide|list|new|use))?)|p(?:a(?:nic|r(?:-each|se)|th(?: (?:basename|dirname|ex(?:ists|pand)|join|parse|relative-to|s(?:elf|plit)|type))?)|e(?:ek|rmutations)|lugin(?: (?:add|list|rm|stop|use))?|o(?:lars(?: (?:a(?:gg(?:-groups)?|ll-(?:false|true)|ppend|rg-(?:m(?:ax|in)|sort|true|unique|where)|s(?:-date(?:time)?)?)|c(?:a(?:che|st)|o(?:l(?:lect|umns)?|n(?:cat(?:-str)?|tains|vert-time-zone)|unt(?:-null)?)|u(?:mulative|t))|d(?:atepart|ecimal|rop(?:-(?:duplicates|nulls))?|ummies)|e(?:ntropy|xp(?:lode|r-not))|f(?:i(?:l(?:l-n(?:an|ull)|ter(?:-with)?)|rst)|latten)|g(?:et(?:-(?:day|hour|m(?:inute|onth)|nanosecond|ordinal|second|week(?:day)?|year))?|roup-by)|horizontal|i(?:mplode|nt(?:eger|o-(?:d(?:f|type)|lazy|nu|repr|schema))|s-(?:duplicated|in|n(?:ot-null|ull)|unique))|join(?:-where)?|l(?:ast|en|i(?:st-contains|t)|owercase)|m(?:a(?:p-batches|th(?: (?:abs|bitwise-(?:and|count-(?:ones|zeros)|leading-(?:ones|zeros)|or|trailing-(?:ones|zeros)|xor)|cos|dot|exp|log(?:1p)?|s(?:i(?:gn|n)|qrt)))?|x)|e(?:an|dian)|in)|n(?:-unique|ot)|o(?:pen|therwise|ver)|p(?:ivot|rofile)|q(?:cut|u(?:antile|ery))|r(?:e(?:name|place(?:-time-zone)?|verse)|olling)|s(?:a(?:mple|ve)|chema|e(?:lect(?:or(?: (?:a(?:l(?:l|pha(?:numeric)?)|rray)|b(?:inary|oolean|y-(?:dtype|index|name))|c(?:ategorical|ontains)|d(?:ate(?:time)?|ecimal|igit|uration)|e(?:mpty|n(?:ds-with|um)|xclude)|f(?:irst|loat)|integer|l(?:ast|ist)|matches|n(?:ested|ot|umeric)|object|s(?:igned-integer|t(?:arts-with|r(?:ing|uct)))|temporal|unsigned-integer))?)?|t(?:-with-idx)?)|h(?:ape|ift)|lice|ort-by|t(?:d|ore-(?:get|ls|rm)|r(?:-(?:join|lengths|replace(?:-all)?|s(?:lice|plit|trip-chars))|ftime|uct-json-encode))|um(?:mary)?)|t(?:ake|runcate)|u(?:n(?:ique|nest|pivot)|ppercase)|va(?:lue-counts|r)|w(?:hen|ith-column)))?|rt)|r(?:epend|int)|s)|query(?: (?:db|git|json|web(?:page-info)?|xml))?|r(?:andom(?: (?:b(?:inary|ool)|chars|float|int|pass|uuid))?|e(?:duce|g(?:ex|istry(?: query)?)|ject|name|turn|verse)|m|o(?:ll(?: (?:down|left|right|up))?|tate)|un(?:-(?:external|internal))?)|s(?:ave|c(?:hema|ope(?: (?:aliases|commands|e(?:ngine-stats|xterns)|modules|variables))?)|e(?:lect|mver(?: bump)?|q(?: (?:char|date))?)|huffle|kip(?: (?:until|while))?|l(?:eep|ice)|o(?:rt(?:-by)?|urce(?:-env)?)|plit(?: (?:c(?:ell-path|hars|olumn)|list|row|words))?|t(?:art|or(?: (?:create|delete|export|i(?:mport|nsert)|open|reset|update))?|r(?: (?:a(?:fter|lign)|be(?:fore|tween)|c(?:a(?:mel-case|pitalize)|o(?:m(?:mon-prefix|press)|ntains))|d(?:e(?:compress|dent|unicode)|istance|owncase)|e(?:nds-with|scape-regex|xpand)|in(?:crement|de(?:nt|x-of))|join|kebab-case|l(?:ength|owercase)|pascal-case|re(?:place|verse)|s(?:creaming-snake-case|hl-(?:quote|split)|imilarity|lug|nake-case|ta(?:rts-with|ts)|ubstring)|t(?:itle-case|r(?:im|uncate))|u(?:nescape|p(?:case|percase))|wrap))?)|ys(?: (?:cpu|disks|host|mem|net|temp|users))?)|t(?:a(?:ble|ke(?: (?:until|while))?)|e(?:e|rm(?: (?:query|size))?)|imeit|o(?: (?:csv|gui|html|json|kdl|m(?:d|sgpack(?:z)?)|nuon|p(?:arquet|list)|t(?:ext|o(?:ml|on)|sv|xt)|xml|y(?:aml|ml))|uch)?|r(?:anspose|ee|y)|u(?:i(?: (?:b(?:ind|ox|utton)|debug|l(?:abel|og)|menu|pr(?:eview|ogress)|run|s(?:e(?:arch|lect)|plit)|t(?:ab(?:le)?|extbox|ree)))?|tor))|u(?:limit|mask|n(?:ame|i(?:on|q(?:-by)?)|let)|p(?:date(?: cells)?|sert)|rl(?: (?:build-query|decode|encode|join|parse|split-query))?|se)|v(?:alues|ersion(?: check)?|iew(?: (?:blocks|files|ir|s(?:ource|pan)))?)|w(?:atch|h(?:ere|i(?:ch|le)|oami)|i(?:ndow|th-env)|rap)|zip)(?![\\w-])( (.*))?",
+              "match": "(a(?:bbr(?: list)?|l(?:ias|l)|n(?:si(?: (?:gradient|link|opt|strip))?|y)|ppend|st|ttr(?: (?:c(?:ategory|omplete(?: external)?)|deprecated|example|interactive|s(?:earch-terms|tructured)))?)|b(?:its(?: (?:and|not|or|ro(?:l|r)|sh(?:l|r)|xor))?|reak|ytes(?: (?:a(?:dd|t)|build|collect|ends-with|index-of|length|re(?:move|place|verse)|s(?:plit|tarts-with)))?)|c(?:al|d|h(?:ar|unk(?:-by|s))|l(?:ear|ip(?: (?:copy|paste))?)|o(?:l(?:lect|umns)|m(?:binations|mandline(?: (?:complete|edit|get-(?:cursor|selection)|set-(?:cursor|prompt)))?|p(?:act|lete))|n(?:fig(?: (?:default|env|flatten|nu|reset|use-colors))?|st|tinue))|p)|d(?:ate(?: (?:diff|from-human|humanize|list-timezone|now|to-timezone))?|e(?:bug(?: (?:e(?:nv|xperimental-options)|info|profile))?|code(?: (?:base(?:32(?:hex)?|64)|hex))?|f(?:ault)?|scribe|tect(?: (?:columns|type))?)|ifference|o|rop(?: (?:column|nth))?|t(?: (?:add|compare|d(?:iff|uration(?:-(?:balance|format|iso8601|round))?)|end-of|format|in|now|par(?:se|t)|r(?:elative|ound)|s(?:eq|ince|nap|ort|tart-of)|t(?:ag(?:-(?:exec|files|lines|stat))?|o|z(?:-(?:compatible|list|next|prev|seq))?)|u(?:nt(?:ag|il)|tcnow)))?|u)|e(?:ach(?: while)?|cho|moji|n(?:code(?: (?:base(?:32(?:hex)?|64)|hex))?|umerate)|rror(?: make)?|very|x(?:ec|it|p(?:l(?:ain|ore(?: (?:config|regex))?)|ort(?: (?:alias|const|def|extern|module|type|use)|-env)?)|tern))|f(?:i(?:l(?:e|l)|nd|rst)|latten|or(?:mat(?: (?:bits|d(?:ate|uration)|filesize|number|pattern))?)?|rom(?: (?:csv|dotenv|eml|i(?:cs|ni)|json|kdl|m(?:d|sgpack(?:z)?)|nuon|ods|p(?:arquet|list)|ssv|t(?:o(?:ml|on)|sv)|url|vcf|x(?:lsx|ml)|y(?:aml|ml)))?)|g(?:e(?:nerate(?: completions)?|t)|lob|r(?:id|oup-by)|stat|ui(?: (?:b(?:ind|ox|utton)|c(?:h(?:art|eckbox)|ol(?:or|umn))|d(?:ate|ebug)|form|image|l(?:abel|ist|og)|m(?:arkdown|enu)|number|p(?:anel|r(?:eview|ogress))|r(?:adio|ow|un)|s(?:e(?:arch|lect|parator)|lider|plit|witch)|t(?:ab(?:le)?|extbox|ree)))?)|h(?:ash(?: (?:md5|sha(?:256|512)))?|e(?:aders|lp(?: (?:aliases|commands|e(?:scapes|xterns)|modules|operators|pipe-and-redirect))?)|i(?:de(?:-env)?|sto(?:gram|ry(?: (?:import|session))?))|ttp(?: (?:delete|get|head|options|p(?:atch|o(?:ol|st)|ut)))?)|i(?:dx(?: (?:d(?:irs|rop)|fi(?:les|nd)|init|load|s(?:ave|earch|tatus)|watch))?|f|gnore|n(?:c|put(?: list(?:en)?)?|s(?:ert|pect)|t(?:er(?:leave|sect)|o(?: (?:b(?:inary|ool)|cell-path|d(?:atetime|uration)|f(?:ilesize|loat)|glob|int|matrix|record|s(?:emver(?:-range)?|qlite|tring)|value))?))|s-(?:admin|empty|not-empty|redirected|terminal)|tems)|j(?:o(?:b(?: (?:describe|flush|id|kill|list|recv|s(?:end|pawn)|unfreeze))?|in)|son path|walk)|k(?:eybindings(?: (?:default|list(?:en)?))?|ill)|l(?:ast|e(?:ngth|t)|ines|o(?:ad-env|op)|s)|m(?:at(?:ch|h(?: (?:a(?:bs|rc(?:cos(?:h)?|sin(?:h)?|tan(?:h)?)|vg)|c(?:brt|eil|os(?:h)?)|exp|floor|l(?:n|og)|m(?:ax|edian|in|ode)|product|round|s(?:in(?:h)?|qrt|tddev|um)|tan(?:h)?|variance))?|rix(?: (?:add|get-(?:col|row)|i(?:dentity|nto-nu)|m(?:a(?:p|x)|ean|ultiply)|re(?:duce|shape)|s(?:cale|et-(?:col|row)|u(?:btract|m))|transpose|zeros))?)|e(?:rge(?: deep)?|tadata(?: (?:access|set))?)|k(?:dir|temp)|o(?:dule|ve)|ut|v)|nu-(?:check(?: examples)?|highlight)|o(?:pen|verlay(?: (?:hide|list|new|use))?)|p(?:a(?:nic|r(?:-each|se)|th(?: (?:basename|dirname|ex(?:ists|pand)|join|parse|relative-to|s(?:elf|plit)|type))?)|e(?:ek|rmutations)|lugin(?: (?:add|list|rm|stop|use))?|o(?:lars(?: (?:a(?:gg(?:-groups)?|ll-(?:false|true)|ppend|rg-(?:m(?:ax|in)|sort|true|unique|where)|s(?:-date(?:time)?)?)|c(?:a(?:che|st)|o(?:l(?:lect|umns)?|n(?:cat(?:-str)?|tains|vert-time-zone)|unt(?:-null)?)|u(?:mulative|t))|d(?:ate(?:-range(?:s)?|part|time-range(?:s)?)|ecimal|rop(?:-(?:duplicates|nulls))?|ummies)|e(?:ntropy|xp(?:lode|r-not))|f(?:i(?:l(?:l-n(?:an|ull)|ter(?:-with)?)|rst)|latten)|g(?:et(?:-(?:day|hour|m(?:inute|onth)|nanosecond|ordinal|second|week(?:day)?|year))?|roup-by)|horizontal|i(?:mplode|nt(?:eger|o-(?:d(?:f|type)|lazy|nu|repr|schema))|s-(?:duplicated|in|n(?:ot-null|ull)|unique))|join(?:-where)?|l(?:ast|en|i(?:st-contains|t)|owercase)|m(?:a(?:p-batches|th(?: (?:abs|bitwise-(?:and|count-(?:ones|zeros)|leading-(?:ones|zeros)|or|trailing-(?:ones|zeros)|xor)|cos|dot|exp|log(?:1p)?|s(?:i(?:gn|n)|qrt)))?|x)|e(?:an|dian)|in)|n(?:-unique|ot)|o(?:pen|therwise|ver)|p(?:ivot|rofile)|q(?:cut|u(?:antile|ery))|r(?:e(?:name|place(?:-time-zone)?|verse)|olling)|s(?:a(?:mple|ve)|chema|e(?:lect(?:or(?: (?:a(?:l(?:l|pha(?:numeric)?)|rray)|b(?:inary|oolean|y-(?:dtype|index|name))|c(?:ategorical|ontains)|d(?:ate(?:time)?|ecimal|igit|uration)|e(?:mpty|n(?:ds-with|um)|xclude)|f(?:irst|loat)|integer|l(?:ast|ist)|matches|n(?:ested|ot|umeric)|object|s(?:igned-integer|t(?:arts-with|r(?:ing|uct)))|temporal|unsigned-integer))?)?|t(?:-with-idx)?)|h(?:ape|ift)|lice|ort-by|t(?:d|ore-(?:get|ls|rm)|r(?:-(?:join|lengths|replace(?:-all)?|s(?:lice|plit|trip-chars))|ftime|uct-json-encode))|um(?:mary)?)|t(?:ake|runcate)|u(?:n(?:ique|nest|pivot)|ppercase)|va(?:lue-counts|r)|w(?:hen|ith-column)))?|rt)|r(?:epend|int)|s)|query(?: (?:db|git|json|web(?:page-info)?|xml))?|r(?:andom(?: (?:b(?:inary|ool)|chars|float|int|pass|uuid))?|e(?:cord(?: (?:apply|each|w(?:alk|here)))?|duce|g(?:ex|istry(?: query)?)|ject|n(?:ame|der)|turn|verse)|m|o(?:ll(?: (?:down|left|right|up))?|tate)|un(?:-(?:external|internal))?)|s(?:ave|c(?:hema|ope(?: (?:aliases|commands|e(?:ngine-stats|xterns)|modules|variables))?)|e(?:lect|mver(?: bump)?|q(?: (?:char|date))?)|huffle|kip(?: (?:until|while))?|l(?:eep|ice)|o(?:rt(?:-by)?|urce(?:-env)?)|plit(?: (?:c(?:ell-path|hars|olumn)|list|row|words))?|t(?:art|or(?: (?:create|delete|export|i(?:mport|nsert)|open|reset|update))?|r(?: (?:a(?:fter|lign)|be(?:fore|tween)|c(?:a(?:mel-case|pitalize)|o(?:m(?:mon-prefix|press)|ntains))|d(?:e(?:compress|dent|unicode)|istance|owncase)|e(?:nds-with|scape-regex|xpand)|in(?:crement|de(?:nt|x-of))|join|kebab-case|l(?:ength|owercase)|pascal-case|re(?:place|verse)|s(?:creaming-snake-case|hl-(?:quote|split)|imilarity|lug|nake-case|ta(?:rts-with|ts)|ubstring)|t(?:itle-case|r(?:im|uncate))|u(?:nescape|p(?:case|percase))|wrap))?)|ys(?: (?:cpu|disks|host|mem|net|temp|users))?)|t(?:a(?:ble|ke(?: (?:until|while))?)|e(?:e|rm(?: (?:query|size))?)|imeit|o(?: (?:csv|dotenv|gui|html|json|kdl|m(?:d|sgpack(?:z)?)|nuon|p(?:arquet|list)|t(?:ext|o(?:ml|on)|sv|xt)|xml|y(?:aml|ml))|uch)?|r(?:anspose|ee|y)|u(?:i(?: (?:b(?:ind|ox|utton)|context|debug|image|l(?:abel|og)|menu|pr(?:eview|ogress)|run|s(?:e(?:arch|lect)|plit)|t(?:ab(?:le)?|extbox|heme|ree)))?|tor)|ype)|u(?:limit|mask|n(?:ame|i(?:on|q(?:-by)?)|let)|p(?:date(?: cells)?|sert)|rl(?: (?:build-query|decode|encode|join|parse|split-query))?|se)|v(?:alues|ersion(?: check)?|iew(?: (?:blocks|files|ir|s(?:ource|pan)))?)|w(?:atch|h(?:ere|i(?:ch|le)|oami)|i(?:ndow|th-env)|rap)|zip)(?![\\w-])( (.*))?",
               "captures": {
-                "1": { "name": "keyword.other.builtin.nushell" },
+                "1": { "name": "support.function.builtin.nushell" },
                 "2": {
                   "patterns": [{ "include": "#value" }]
                 }
@@ -694,7 +771,7 @@
             },
             {
               "match": "(?<=\\^)(?:\\$(\"[^\"]+\"|'[^']+')|\"[^\"]+\"|'[^']+')",
-              "name": "entity.name.type.external.nushell",
+              "name": "entity.name.function.external.nushell",
               "captures": {
                 "1": {
                   "patterns": [{ "include": "#paren-expression" }]
@@ -704,7 +781,7 @@
             {
               "match": "([\\w.]+(?:-[\\w.!]+)*)(?: (.*))?",
               "captures": {
-                "1": { "name": "entity.name.type.external.nushell" },
+                "1": { "name": "entity.name.function.nushell" },
                 "2": {
                   "patterns": [{ "include": "#value" }]
                 }
@@ -714,7 +791,7 @@
           ]
         }
       },
-      "end": "(?=\\||\\)|\\}|;)|$",
+      "end": "(?=\\||\\)|\\}|;)|(?<=>\\|)|$",
       "name": "meta.command.nushell",
       "patterns": [
         { "include": "#parameters" },
@@ -724,16 +801,31 @@
     },
     "expression": {
       "patterns": [
+        {
+          "comment": "The catch-all arm of a match block.",
+          "match": "(?<![\\w-])_(?=\\s*=>)",
+          "name": "variable.language.wildcard.nushell"
+        },
+        {
+          "match": "=>",
+          "name": "keyword.operator.arrow.nushell"
+        },
         { "include": "#pre-command" },
         { "include": "#for-loop" },
         { "include": "#operators" },
         {
           "match": "\\|",
-          "name": "keyword.control.nushell"
+          "name": "keyword.control.pipe.nushell"
         },
         { "include": "#control-keywords" },
         { "include": "#constant-value" },
         { "include": "#string-raw" },
+        { "include": "#variable-fields" },
+        {
+          "comment": "A bare word right after an operator is an operand, which nushell parses as a string, not a command.",
+          "match": "(?<=(?:[=!<>]=|[<>]|[=!]~|[-+*/]|//|\\*\\*|\\+\\+|\\bmod|\\band|\\bx?or|\\bin|\\bhas|\\blike|-with|-than) )[^\\s$\\[\\]{}()\"'`|;,#][^\\s\\[\\]{}()\"'`|;,]*",
+          "name": "string.bare.nushell"
+        },
         { "include": "#command" },
         { "include": "#value" }
       ]

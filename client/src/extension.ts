@@ -15,13 +15,14 @@ import {
 } from 'vscode-languageclient/node';
 
 import { registerDebugger } from './debug/register';
-import { ensureNushell } from './nushell/resolve';
+import { ensureNushell, resolveNushell } from './nushell/resolve';
 
 const EXTENSION_ID = 'TheNuProjectContributors.vscode-nushell-lang';
 const CONFIG_SECTION = 'nushellLanguageServer';
 
 let client: LanguageClient | undefined;
 let clientNushellPath: string | undefined; // the `nu` that `client` runs
+let stoppedByUser = false; // "Nushell: Stop Language Server" was run
 let fileWatcher: vscode.FileSystemWatcher | undefined;
 let outputChannel: OutputChannel | undefined; // Single output channel for server logs and trace
 
@@ -183,9 +184,9 @@ let restartTimer: ReturnType<typeof setTimeout> | undefined;
 let restartQueue: Promise<void> = Promise.resolve();
 
 /**
- * `nushellExecutablePath` changed: restart a running server on the new `nu`.
- * A stopped server stays stopped, and a path that resolves to the running
- * `nu` changes nothing.
+ * `nushellExecutablePath` changed: restart a running server on the new `nu`,
+ * or start one that never could. A server the user stopped stays stopped, and
+ * a path that resolves to the running `nu` changes nothing.
  */
 function scheduleRestart(context: vscode.ExtensionContext): void {
   clearTimeout(restartTimer);
@@ -194,6 +195,15 @@ function scheduleRestart(context: vscode.ExtensionContext): void {
     restartQueue = restartQueue
       .then(async () => {
         if (!client) {
+          if (stoppedByUser) {
+            return;
+          }
+          // Resolve quietly: a "not found" warning at every pause in typing
+          // a path would bury the user.
+          const resolution = resolveNushell();
+          if (resolution.kind === 'found') {
+            startLanguageServer(context, resolution.path);
+          }
           return;
         }
 
@@ -261,6 +271,7 @@ export function activate(context: vscode.ExtensionContext) {
   // even when nushell was not found at activation time.
   context.subscriptions.push(
     vscode.commands.registerCommand('nushell.startLanguageServer', () => {
+      stoppedByUser = false;
       const nushellPath = ensureNushell();
       if (nushellPath && startLanguageServer(context, nushellPath)) {
         void vscode.window.showInformationMessage(
@@ -269,6 +280,7 @@ export function activate(context: vscode.ExtensionContext) {
       }
     }),
     vscode.commands.registerCommand('nushell.stopLanguageServer', async () => {
+      stoppedByUser = true;
       try {
         if (await stopLanguageServer()) {
           void vscode.window.showInformationMessage(

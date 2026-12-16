@@ -4,7 +4,7 @@
 #       ^^^ source.nushell entity.name.function.nushell
 #          ^ source.nushell
 #           ^ source.nushell meta.function.parameters.nushell meta.brace.square.begin.nushell
-#            ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell keyword.control.nushell
+#            ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
 #              ^^^^^^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell
 #                     ^ source.nushell meta.function.parameters.nushell meta.brace.square.end.nushell
 >extern "git commit" [--amend]
@@ -13,7 +13,7 @@
 #       ^^^^^^^^^^^^ source.nushell entity.name.function.nushell
 #                   ^ source.nushell
 #                    ^ source.nushell meta.function.parameters.nushell meta.brace.square.begin.nushell
-#                     ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell keyword.control.nushell
+#                     ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
 #                       ^^^^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell
 #                            ^ source.nushell meta.function.parameters.nushell meta.brace.square.end.nushell
 >extern --strict cargo [--verbose]
@@ -24,7 +24,7 @@
 #                ^^^^^ source.nushell entity.name.function.nushell
 #                     ^ source.nushell
 #                      ^ source.nushell meta.function.parameters.nushell meta.brace.square.begin.nushell
-#                       ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell keyword.control.nushell
+#                       ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
 #                         ^^^^^^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell
 #                                ^ source.nushell meta.function.parameters.nushell meta.brace.square.end.nushell
 >extern rustc --strict [--verbose]
@@ -35,7 +35,7 @@
 #             ^^^^^^^^ source.nushell storage.modifier.nushell
 #                     ^ source.nushell
 #                      ^ source.nushell meta.function.parameters.nushell meta.brace.square.begin.nushell
-#                       ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell keyword.control.nushell
+#                       ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
 #                         ^^^^^^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell
 #                                ^ source.nushell meta.function.parameters.nushell meta.brace.square.end.nushell
 >export extern --strict rustup [--verbose]
@@ -46,7 +46,7 @@
 #                       ^^^^^^ source.nushell entity.name.function.nushell
 #                             ^ source.nushell
 #                              ^ source.nushell meta.function.parameters.nushell meta.brace.square.begin.nushell
-#                               ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell keyword.control.nushell
+#                               ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
 #                                 ^^^^^^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell
 #                                        ^ source.nushell meta.function.parameters.nushell meta.brace.square.end.nushell
 >extern --strict 'git log' [--oneline]
@@ -57,7 +57,7 @@
 #                ^^^^^^^^^ source.nushell entity.name.function.nushell
 #                         ^ source.nushell
 #                          ^ source.nushell meta.function.parameters.nushell meta.brace.square.begin.nushell
-#                           ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell keyword.control.nushell
+#                           ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
 #                             ^^^^^^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell
 #                                    ^ source.nushell meta.function.parameters.nushell meta.brace.square.end.nushell
 >extern --strict `git diff` [--stat]
@@ -68,7 +68,7 @@
 #                ^^^^^^^^^^ source.nushell entity.name.function.nushell
 #                          ^ source.nushell
 #                           ^ source.nushell meta.function.parameters.nushell meta.brace.square.begin.nushell
-#                            ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell keyword.control.nushell
+#                            ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
 #                              ^^^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell
 #                                  ^ source.nushell meta.function.parameters.nushell meta.brace.square.end.nushell
 >extern --strict "git status" [--short(-s)]
@@ -79,7 +79,7 @@
 #                ^^^^^^^^^^^^ source.nushell entity.name.function.nushell
 #                            ^ source.nushell
 #                             ^ source.nushell meta.function.parameters.nushell meta.brace.square.begin.nushell
-#                              ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell keyword.control.nushell
+#                              ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
 #                                ^^^^^^^^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell
 #                                         ^ source.nushell meta.function.parameters.nushell meta.brace.square.end.nushell
 >extern --strict=false foo [--a]
@@ -90,7 +90,7 @@
 #                      ^^^ source.nushell entity.name.function.nushell
 #                         ^ source.nushell
 #                          ^ source.nushell meta.function.parameters.nushell meta.brace.square.begin.nushell
-#                           ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell keyword.control.nushell
+#                           ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
 #                             ^ source.nushell meta.function.parameters.nushell variable.parameter.nushell
 #                              ^ source.nushell meta.function.parameters.nushell meta.brace.square.end.nushell
 >extern bar --strict=true [--a]
@@ -101,7 +101,7 @@
 #           ^^^^^^^^^^^^^ source.nushell storage.modifier.nushell
 #                        ^ source.nushell
 #                         ^ source.nushell meta.function.parameters.nushell meta.brace.square.begin.nushell
-#                          ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell keyword.control.nushell
+#                          ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
 #                            ^ source.nushell meta.function.parameters.nushell variable.parameter.nushell
 #                             ^ source.nushell meta.function.parameters.nushell meta.brace.square.end.nushell
 >extern 'git.exe' [--x]
@@ -110,7 +110,7 @@
 #       ^^^^^^^^^ source.nushell entity.name.function.nushell
 #                ^ source.nushell
 #                 ^ source.nushell meta.function.parameters.nushell meta.brace.square.begin.nushell
-#                  ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell keyword.control.nushell
+#                  ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
 #                    ^ source.nushell meta.function.parameters.nushell variable.parameter.nushell
 #                     ^ source.nushell meta.function.parameters.nushell meta.brace.square.end.nushell
 >extern `git:log` [--x]
@@ -119,7 +119,7 @@
 #       ^^^^^^^^^ source.nushell entity.name.function.nushell
 #                ^ source.nushell
 #                 ^ source.nushell meta.function.parameters.nushell meta.brace.square.begin.nushell
-#                  ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell keyword.control.nushell
+#                  ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
 #                    ^ source.nushell meta.function.parameters.nushell variable.parameter.nushell
 #                     ^ source.nushell meta.function.parameters.nushell meta.brace.square.end.nushell
 >extern --strict=(true) baz [--x]
@@ -130,7 +130,7 @@
 #                       ^^^ source.nushell entity.name.function.nushell
 #                          ^ source.nushell
 #                           ^ source.nushell meta.function.parameters.nushell meta.brace.square.begin.nushell
-#                            ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell keyword.control.nushell
+#                            ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
 #                              ^ source.nushell meta.function.parameters.nushell variable.parameter.nushell
 #                               ^ source.nushell meta.function.parameters.nushell meta.brace.square.end.nushell
 >extern qux --strict=(not false) [--x]
@@ -141,7 +141,7 @@
 #           ^^^^^^^^^^^^^^^^^^^^ source.nushell storage.modifier.nushell
 #                               ^ source.nushell
 #                                ^ source.nushell meta.function.parameters.nushell meta.brace.square.begin.nushell
-#                                 ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell keyword.control.nushell
+#                                 ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
 #                                   ^ source.nushell meta.function.parameters.nushell variable.parameter.nushell
 #                                    ^ source.nushell meta.function.parameters.nushell meta.brace.square.end.nushell
 >const c = true; extern --strict=$c quux [--x]
@@ -149,7 +149,7 @@
 #     ^ source.nushell
 #      ^ source.nushell variable.other.nushell
 #       ^ source.nushell
-#        ^ source.nushell keyword.control.nushell
+#        ^ source.nushell keyword.operator.expression.assignment.nushell
 #         ^ source.nushell
 #          ^^^^ source.nushell constant.language.nushell
 #              ^^ source.nushell
@@ -160,7 +160,7 @@
 #                                   ^^^^ source.nushell entity.name.function.nushell
 #                                       ^ source.nushell
 #                                        ^ source.nushell meta.function.parameters.nushell meta.brace.square.begin.nushell
-#                                         ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell keyword.control.nushell
+#                                         ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
 #                                           ^ source.nushell meta.function.parameters.nushell variable.parameter.nushell
 #                                            ^ source.nushell meta.function.parameters.nushell meta.brace.square.end.nushell
 >extern "git \"x\"" [--a]
@@ -169,7 +169,7 @@
 #       ^^^^^^^^^^^ source.nushell entity.name.function.nushell
 #                  ^ source.nushell
 #                   ^ source.nushell meta.function.parameters.nushell meta.brace.square.begin.nushell
-#                    ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell keyword.control.nushell
+#                    ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
 #                      ^ source.nushell meta.function.parameters.nushell variable.parameter.nushell
 #                       ^ source.nushell meta.function.parameters.nushell meta.brace.square.end.nushell
 >const cfg = {s: true}
@@ -177,11 +177,11 @@
 #     ^ source.nushell
 #      ^^^ source.nushell variable.other.nushell
 #         ^ source.nushell
-#          ^ source.nushell keyword.control.nushell
+#          ^ source.nushell keyword.operator.expression.assignment.nushell
 #           ^ source.nushell
 #            ^ source.nushell meta.expression.braced.nushell punctuation.section.block.begin.bracket.curly.nushell
-#             ^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell string.bare.nushell variable.other.nushell
-#              ^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell keyword.control.nushell
+#             ^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell meta.object-literal.key.nushell
+#              ^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell punctuation.separator.key-value.nushell
 #               ^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell
 #                ^^^^ source.nushell meta.expression.braced.nushell meta.record-entry.nushell constant.language.nushell
 #                    ^ source.nushell meta.expression.braced.nushell punctuation.section.block.end.bracket.curly.nushell
@@ -193,7 +193,7 @@
 #                       ^^^^^ source.nushell entity.name.function.nushell
 #                            ^ source.nushell
 #                             ^ source.nushell meta.function.parameters.nushell meta.brace.square.begin.nushell
-#                              ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell keyword.control.nushell
+#                              ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
 #                                ^ source.nushell meta.function.parameters.nushell variable.parameter.nushell
 #                                 ^ source.nushell meta.function.parameters.nushell meta.brace.square.end.nushell
 >extern grault --strict=$cfg.s [--x]
@@ -204,7 +204,7 @@
 #              ^^^^^^^^^^^^^^^ source.nushell storage.modifier.nushell
 #                             ^ source.nushell
 #                              ^ source.nushell meta.function.parameters.nushell meta.brace.square.begin.nushell
-#                               ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell keyword.control.nushell
+#                               ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
 #                                 ^ source.nushell meta.function.parameters.nushell variable.parameter.nushell
 #                                  ^ source.nushell meta.function.parameters.nushell meta.brace.square.end.nushell
 >extern --strict=$cfg.s? garply [--x]
@@ -215,7 +215,7 @@
 #                        ^^^^^^ source.nushell entity.name.function.nushell
 #                              ^ source.nushell
 #                               ^ source.nushell meta.function.parameters.nushell meta.brace.square.begin.nushell
-#                                ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell keyword.control.nushell
+#                                ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
 #                                  ^ source.nushell meta.function.parameters.nushell variable.parameter.nushell
 #                                   ^ source.nushell meta.function.parameters.nushell meta.brace.square.end.nushell
 >extern --strict=$cfg."s" waldo [--x]
@@ -226,7 +226,7 @@
 #                         ^^^^^ source.nushell entity.name.function.nushell
 #                              ^ source.nushell
 #                               ^ source.nushell meta.function.parameters.nushell meta.brace.square.begin.nushell
-#                                ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell keyword.control.nushell
+#                                ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
 #                                  ^ source.nushell meta.function.parameters.nushell variable.parameter.nushell
 #                                   ^ source.nushell meta.function.parameters.nushell meta.brace.square.end.nushell
 >extern fred --strict=$cfg.s? [--x]
@@ -237,7 +237,7 @@
 #            ^^^^^^^^^^^^^^^^ source.nushell storage.modifier.nushell
 #                            ^ source.nushell
 #                             ^ source.nushell meta.function.parameters.nushell meta.brace.square.begin.nushell
-#                              ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell keyword.control.nushell
+#                              ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
 #                                ^ source.nushell meta.function.parameters.nushell variable.parameter.nushell
 #                                 ^ source.nushell meta.function.parameters.nushell meta.brace.square.end.nushell
 >extern --strict=((true)) plugh [--x]
@@ -248,7 +248,7 @@
 #                         ^^^^^ source.nushell entity.name.function.nushell
 #                              ^ source.nushell
 #                               ^ source.nushell meta.function.parameters.nushell meta.brace.square.begin.nushell
-#                                ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell keyword.control.nushell
+#                                ^^ source.nushell meta.function.parameters.nushell variable.parameter.nushell punctuation.definition.parameter.nushell
 #                                  ^ source.nushell meta.function.parameters.nushell variable.parameter.nushell
 #                                   ^ source.nushell meta.function.parameters.nushell meta.brace.square.end.nushell
 >

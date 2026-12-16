@@ -41,9 +41,21 @@ export class LaunchConfigurationProvider
       return config;
     }
 
+    // An empty `cwd` would set $env.PWD to ""; leave it out so the adapter
+    // uses the script's directory.
+    if (config.cwd === '') {
+      delete config.cwd;
+    }
+
+    // nu-dap ignores `noDebug`, so Run Without Debugging must not ask it to
+    // pause on entry.
+    if (config.noDebug) {
+      config.stopOnEntry = false;
+    }
+
     // A relative `cwd` is relative to the workspace folder; the adapter would
     // resolve it against the extension host's directory instead.
-    if (folder && typeof config.cwd === 'string' && config.cwd !== '') {
+    if (folder && typeof config.cwd === 'string') {
       config.cwd = path.resolve(folder.uri.fsPath, config.cwd);
     }
 

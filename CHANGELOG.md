@@ -4,6 +4,20 @@ All notable changes to the "vscode-nushell-lang" extension will be documented in
 
 ## Release
 
+- 2.1.0 Release
+  - Add a debugger for nushell scripts, built on `nu --dap` (needs nushell 0.116.0 or later) [#241](https://github.com/nushell/vscode-nushell-lang/pull/241)
+  - Fix highlighting for type aliases [#242](https://github.com/nushell/vscode-nushell-lang/pull/242)
+  - Fix highlighting for `extern` flags [#243](https://github.com/nushell/vscode-nushell-lang/pull/243)
+  - Fix the README badges [#240](https://github.com/nushell/vscode-nushell-lang/pull/240)
+  - Sync the grammar with the nushell parser. It adds attributes, `catch`/`finally`/`match`, datetimes with zones, cell paths with `?` and `!`, `--flag=value`, custom completers and operands after operators
+  - Give builtins, externals, flags, record keys, pipes, redirections and operators their own scopes, so themes can color them apart
+  - Update the command list for nushell 0.117.1, Windows-only commands included
+  - Color multi-word commands such as `str trim` like other builtins when the language server's semantic highlighting is on
+  - Start the language server once `nushellExecutablePath` points at a working `nu`, without reloading the window
+  - Restart on save now waits for VS Code to resend breakpoints that an edit moved
+  - `timeTravelMaxSteps` only accepts whole numbers of 1 or more
+  - A launch without debugging turns off time travel and `stopOnEntry`
+  - Rewrite the README and retake the screenshots. The packaged extension shrinks from 2.7 MB to 426 KB
 - 2.0.6 Release
   - Update grammar command list for nushell 0.116.0 [#239](https://github.com/nushell/vscode-nushell-lang/pull/239)
   - Fix grammar for filesize units, string escapes, negative timezone offsets, `table<>`/`oneof<>` types, redirection operators, `0b[]`/`0o[]` literals, and `$in` [#239](https://github.com/nushell/vscode-nushell-lang/pull/239)
