@@ -513,4 +513,35 @@
 #                                       ^ source.nushell meta.function.body.nushell constant.numeric.nushell
 #                                        ^ source.nushell meta.function.body.nushell
 #                                         ^ source.nushell meta.function.body.nushell punctuation.definition.function.end.nushell
+>let pick = {|x: string@units, y: int@$LEVELS| $x }
+#^^^ source.nushell keyword.other.nushell
+#   ^ source.nushell
+#    ^^^^ source.nushell variable.other.nushell
+#        ^ source.nushell
+#         ^ source.nushell keyword.operator.expression.assignment.nushell
+#          ^ source.nushell
+#           ^ source.nushell meta.expression.braced.nushell punctuation.section.block.begin.bracket.curly.nushell
+#            ^ source.nushell meta.expression.braced.nushell meta.closure.parameters.nushell punctuation.definition.parameters.begin.nushell
+#             ^ source.nushell meta.expression.braced.nushell meta.closure.parameters.nushell variable.parameter.nushell
+#              ^^ source.nushell meta.expression.braced.nushell meta.closure.parameters.nushell
+#                ^^^^^^ source.nushell meta.expression.braced.nushell meta.closure.parameters.nushell entity.name.type.nushell
+#                      ^ source.nushell meta.expression.braced.nushell meta.closure.parameters.nushell
+#                       ^^^^^ source.nushell meta.expression.braced.nushell meta.closure.parameters.nushell entity.name.function.nushell
+#                            ^^ source.nushell meta.expression.braced.nushell meta.closure.parameters.nushell
+#                              ^ source.nushell meta.expression.braced.nushell meta.closure.parameters.nushell variable.parameter.nushell
+#                               ^^ source.nushell meta.expression.braced.nushell meta.closure.parameters.nushell
+#                                 ^^^ source.nushell meta.expression.braced.nushell meta.closure.parameters.nushell entity.name.type.nushell
+#                                    ^ source.nushell meta.expression.braced.nushell meta.closure.parameters.nushell
+#                                     ^^^^^^^ source.nushell meta.expression.braced.nushell meta.closure.parameters.nushell variable.other.nushell
+#                                            ^ source.nushell meta.expression.braced.nushell meta.closure.parameters.nushell punctuation.definition.parameters.end.nushell
+#                                             ^ source.nushell meta.expression.braced.nushell
+#                                              ^^ source.nushell meta.expression.braced.nushell variable.other.nushell
+#                                                ^ source.nushell meta.expression.braced.nushell
+#                                                 ^ source.nushell meta.expression.braced.nushell punctuation.section.block.end.bracket.curly.nushell
+>2024-01-01T12:33 | into string
+#^^^^^^^^^^^^^^^^ source.nushell constant.numeric.nushell
+#                ^ source.nushell
+#                 ^ source.nushell keyword.control.pipe.nushell
+#                  ^ source.nushell
+#                   ^^^^^^^^^^^ source.nushell meta.command.nushell support.function.builtin.nushell
 >

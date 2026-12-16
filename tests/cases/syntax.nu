@@ -23,3 +23,5 @@ def add-one [
     --attrs(-@)
     ...rest: string
 ]: [int -> int, nothing -> int] { $x + 1 }
+let pick = {|x: string@units, y: int@$LEVELS| $x }
+2024-01-01T12:33 | into string

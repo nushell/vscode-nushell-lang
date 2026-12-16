@@ -15,7 +15,7 @@ import {
 } from 'vscode-languageclient/node';
 
 import { registerDebugger } from './debug/register';
-import { ensureNushell } from './nushell/resolve';
+import { ensureNushell, resolveNushell } from './nushell/resolve';
 
 const EXTENSION_ID = 'TheNuProjectContributors.vscode-nushell-lang';
 const CONFIG_SECTION = 'nushellLanguageServer';
@@ -194,7 +194,16 @@ function scheduleRestart(context: vscode.ExtensionContext): void {
     restartTimer = undefined;
     restartQueue = restartQueue
       .then(async () => {
-        if (!client && stoppedByUser) {
+        if (!client) {
+          if (stoppedByUser) {
+            return;
+          }
+          // Resolve quietly: a "not found" warning at every pause in typing
+          // a path would bury the user.
+          const resolution = resolveNushell();
+          if (resolution.kind === 'found') {
+            startLanguageServer(context, resolution.path);
+          }
           return;
         }
 

@@ -78,9 +78,14 @@ export function restartIfDebuggingNuScript(doc: vscode.TextDocument): void {
     return;
   }
 
-  void breakpointsInSync(doc).then(() =>
-    vscode.commands.executeCommand('workbench.action.debug.restart'),
-  );
+  void breakpointsInSync(doc).then(async () => {
+    // The script may have ended, or another session taken focus, while
+    // waiting; the restart command acts on whatever session has focus.
+    if (vscode.debug.activeDebugSession !== session) {
+      return;
+    }
+    await vscode.commands.executeCommand('workbench.action.debug.restart');
+  });
 }
 
 /**
