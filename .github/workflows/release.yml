@@ -79,8 +79,11 @@ jobs:
       #    extensionFile: ${{ steps.publishOpenVSX.outputs.vsixPath }}
 
       # Note: This works but you can't unpublish something so if the next thing fails, you're just stuck.
+      # Publish the vsix built above. Without extensionFile this action repackages the
+      # extension, which fails because the Docker-based vsce step left a root-owned out/.
       - name: Publish to Open VSX Registry
         uses: HaaLeo/publish-vscode-extension@v1
         id: publishOpenVSX
         with:
           pat: ${{ secrets.OPEN_VSX_TOKEN }}
+          extensionFile: ./vscode-nushell-lang-${{ steps.ver.outputs.packageVersion }}.vsix
