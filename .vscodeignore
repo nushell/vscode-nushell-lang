@@ -13,3 +13,8 @@ node_modules/**
 .gitignore
 .eslintignore
 examples/**
+
+# README images load from GitHub, and the tests are not needed at runtime
+assets/*.png
+tests/**
+.github/**

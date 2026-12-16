@@ -50,7 +50,10 @@ The webview pages (`*.html`) are copied to `out/debug/` and the visualizer's web
 Requires Node 20 LTS or newer (see `engines.node` in `package.json`).
 
 - `npm run test:unit`: `node:test` unit tests (`client/src/**/*.test.ts`, excluding the VS Code e2e tests in `client/src/test/`)
+- `npm test`: end-to-end tests against `nu --lsp` in a real VS Code. The first run downloads about 340 MB of VS Code into `.vscode-test/`.
+- `npm run test:grammar`: grammar snapshot tests, see [Grammar tests](#grammar-tests)
 - `npm run typecheck:webview`: type-checks the visualizer's browser code
+- `npm run lint`: ESLint over `client/src`
 
 ## Regex Engine
 
